@@ -22,6 +22,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{display:inline-flex;align-items
 .cover{display:block;width:100%;max-width:260px;height:auto;border-radius:2px 5px 5px 2px;box-shadow:0 2px 3px #0b222433,0 18px 36px #0b222447}
 .art{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:4px 24px;padding:24px 0;border-top:1px solid var(--line)}.art:last-child{border-bottom:1px solid var(--line)}
 .art .m{display:grid;gap:7px}.art h3 a{color:inherit;text-decoration:none}.art h3 a:hover{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}.art .b{text-align:right}.tag{color:light-dark(var(--red),#ff9a92);font-weight:600;font-size:15px}
+.tillar{background:var(--sand);padding:16px max(5vw,16px)}.tillar .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px}.tillar ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px}.tillar li{display:flex;align-items:center;gap:9px;margin:0;font-weight:600;font-size:16px}.tillar img{width:32px;height:24px;border-radius:3px;box-shadow:0 0 0 1px #0002;display:block}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:26px}
 .years{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:40px 36px}.years a{display:grid;gap:12px;text-decoration:none;font-weight:600}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:34px}.three svg{width:64px;height:64px;display:block;margin-bottom:16px}.three h3{font-size:25px;margin-bottom:10px}
