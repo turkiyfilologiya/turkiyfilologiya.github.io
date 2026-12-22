@@ -1,1 +1,3 @@
-# olimjonurazboyev54-cell.github.io
+# Turkiy filologiya masalalari
+
+Ilmiy-elektron jurnal: https://turkiyfilologiya.github.io/
