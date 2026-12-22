@@ -1,0 +1,141 @@
+"""jurnal.json dan saytni quradi: python3 qur.py  ->  sayt/"""
+import json,shutil,unicodedata
+from html import escape as e
+from pathlib import Path
+R=Path(__file__).parent; J=json.loads((R/'jurnal.json').read_text('utf8')); O=R/'sayt'
+shutil.rmtree(O,ignore_errors=True); (O/'maqola').mkdir(parents=True); (O/'son').mkdir(); (O/'malumot').mkdir()
+if (R/'pdf').is_dir(): shutil.copytree(R/'pdf',O/'pdf')
+N=e(J['nom']); S=J['sonlar']; cur=S[-1]
+allm=[(s,m) for s in S for m in s['maqolalar']]
+namuna=lambda ms: any(m.get('namuna') for m in ms)
+tg=J['telegram'].lstrip('@')
+
+# Qo'chqor shoxi naqshi
+def naqsh(c): return "url(\"data:image/svg+xml,"+f"<svg xmlns='http://www.w3.org/2000/svg' width='72' height='36'><g fill='none' stroke='{c}' stroke-width='3' stroke-linecap='round'><path d='M36 32V17C36 3 17 3 17 15c0 8 11 8 11 1M36 17C36 3 55 3 55 15c0 8-11 8-11 1'/></g><path d='M0 11l7 7-7 7zM72 11l-7 7 7 7z' fill='{c}'/></svg>".replace('#','%23').replace('<','%3C').replace('>','%3E')+"\")"
+CSS=''':root{color-scheme:light dark;--bg:light-dark(#fff,#0a1f22);--ink:light-dark(#10282b,#e9f3f2);--soft:light-dark(#4a6366,#a9c3c3);--line:light-dark(#c9d8d8,#28484b);--teal:light-dark(#00545d,#003a41);--link:light-dark(#00616b,#6fd0d3);--sand:light-dark(#f3e2c7,#33291c);--sun:#f3b84c;--red:#b3202c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;line-height:1.28}
+p{margin:0;max-width:66ch}a{color:var(--link)}:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}.sand{background:var(--sand)}
+.teal{background:var(--teal);color:#fff}.teal a{color:#fff}
+.naqsh{height:52px;background:var(--red) NAQSH1 center/72px 36px repeat-x}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:var(--red);color:#fff!important;text-decoration:none;font-weight:600;border-radius:3px;transition:background .2s}.btn:hover{background:#8f1722}
+.note{color:var(--soft);font-size:15px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font:700 19px/1.1 "Source Serif 4",Georgia,serif}.logo svg{width:30px;height:40px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 transparent}nav a:hover{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:7px}
+.hero{position:relative;overflow:clip;padding:0 max(5vw,16px);background:linear-gradient(#003f47,#00646d 55%,#2f9a9b)}
+.hero .in{position:relative;z-index:1;min-height:clamp(560px,39vw,780px);display:flex;flex-direction:column}
+.scene{position:absolute;right:0;bottom:0;width:max(100%,1180px);height:auto;display:block}
+.lead{margin:clamp(24px,5vw,76px) 0 200px;width:46%;display:grid;gap:22px;justify-items:start}.lead p{font-size:20px;line-height:1.5}
+.sun{color:var(--sun);font-weight:600}
+.issue{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px 56px;align-items:start}
+.cover{display:block;width:100%;max-width:260px;height:auto;border-radius:2px 5px 5px 2px;box-shadow:0 2px 3px #0b222433,0 18px 36px #0b222447}
+.art{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:4px 24px;padding:24px 0;border-top:1px solid var(--line)}.art:last-child{border-bottom:1px solid var(--line)}
+.art .m{display:grid;gap:7px}.art h3 a{color:inherit;text-decoration:none}.art h3 a:hover{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}.art .b{text-align:right}.tag{color:light-dark(var(--red),#ff9a92);font-weight:600;font-size:15px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:26px}
+.years{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:40px 36px}.years a{display:grid;gap:12px;text-decoration:none;font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:34px}.three svg{width:64px;height:64px;display:block;margin-bottom:16px}.three h3{font-size:25px;margin-bottom:10px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px 64px}.two>div{display:grid;gap:18px;align-content:start}
+ul,ol{margin:0;padding-left:20px}li{margin:9px 0;max-width:64ch}li::marker{color:var(--red)}
+.spec{margin:0;display:grid}.spec div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 20px;padding:13px 0;border-top:1px solid var(--line)}.spec dt{font-weight:600}.spec dd{margin:0}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;position:relative}.steps li{margin:0;padding:34px 24px 0 0;position:relative}
+.steps li::before{content:"";position:absolute;left:0;right:0;top:8px;height:3px;background:#ffffff59}.steps li:last-child::before{display:none}.steps li::after{content:"";position:absolute;left:0;top:0;width:19px;height:19px;background:var(--sun);transform:rotate(45deg) scale(.8)}
+.steps b{display:block;font:700 25px/1.2 "Source Serif 4",Georgia,serif;margin-bottom:8px}
+.board{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}.board div{padding:18px 0;border-top:1px solid var(--line)}.board dt{font-weight:600}.board dd{margin:0;color:var(--soft)}
+.teal .board div{border-color:#ffffff4d}.teal .board dd{color:#cfe5e5}
+.info{display:grid;gap:18px;max-width:760px}.info h2{font-size:27px;margin-top:16px}
+.paper{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:44px 72px;align-items:start}.paper>div{display:grid;gap:22px}.paper h1{font-size:clamp(30px,4vw,46px)}.paper h2{font-size:27px;margin-top:10px}.paper aside{display:grid;gap:20px}.box{background:var(--sand);padding:22px 24px;border-radius:3px}
+@media(max-width:860px){.issue{grid-template-columns:190px minmax(0,1fr);gap:28px 32px}.three{gap:28px}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 0}.steps li:nth-child(2)::before{display:none}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.paper,.two{grid-template-columns:minmax(0,1fr)}.paper aside{grid-template-columns:190px minmax(0,1fr);align-items:start}}
+@media(max-width:640px){.hero .in{min-height:0}.lead{width:auto;margin:22px 0 370px}.scene{width:1000px;right:auto;left:calc(50% - 750px)}.issue,.three{grid-template-columns:minmax(0,1fr)}.issue .cover{max-width:200px}nav{gap:0 18px}.spec div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.steps,.board,.paper aside{grid-template-columns:minmax(0,1fr)}.steps li::before{display:none}.art{grid-template-columns:minmax(0,1fr)}.art .b{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+'''.replace('NAQSH1',naqsh('#f3e2c7'))
+(O/'sayt.css').write_text(CSS,'utf8')
+
+F='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;600&family=Noto+Sans+Old+Turkic&display=swap">'
+def page(title,body,up='',extra=''):
+    return f'<!DOCTYPE html>\n<html lang="uz">\n<head>\n<meta charset="utf-8">\n<title>{title}</title>\n{extra}<meta name="viewport" content="width=device-width,initial-scale=1">\n{F}\n<link rel="stylesheet" href="{up}sayt.css">\n</head>\n<body>\n{body}\n</body>\n</html>\n'
+LOGO='<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M4 34L6 10Q7 2 15 2T24 10L26 34Z" fill="#f3e2c7"/><path d="M1 34H29V38H1Z" fill="#f3b84c"/><path d="M15 29V17C15 9 8 9 8 15c0 4 5 4 5 0M15 17C15 9 22 9 22 15c0 4-5 4-5 0" fill="none" stroke="#b3202c" stroke-width="2" stroke-linecap="round"/></svg>'
+def top(up='',home=False):
+    h='' if home else up+'index.html'
+    links=''.join(f'<a href="{u}">{t}</a>' for u,t in [(h+'#son','Yangi son'),(up+'arxiv.html','Arxiv'),(h+'#talablar','Mualliflarga'),(h+'#taqriz','Taqriz'),(h+'#tahririyat','Tahririyat'),(h+'#aloqa','Aloqa')])
+    return f'<div class="top"><a class="logo" href="{up}index.html">{LOGO}{N}</a><nav aria-label="Bo‘limlar">{links}</nav></div>'
+con=''.join(f'<div><dt>{a}</dt><dd>{e(b) or c}</dd></div>' for a,b,c in [('Elektron pochta',J['email'],'Tez orada'),('Telegram',J['telegram'],'Tez orada'),('ISSN',J['issn'],'Hali olinmagan')])
+INFO=[('oquvchilarga','O‘quvchilarga'),('mualliflarga','Mualliflarga'),('kutubxonachilarga','Kutubxonachilarga')]
+def foot(up=''): return f'<div class="naqsh"></div><footer class="band teal" id="aloqa"><div class="in"><div class="head"><h2>Aloqa</h2></div><dl class="board">{con}</dl><h3 style="margin:36px 0 6px;font-size:25px">Ma’lumot</h3><nav aria-label="Ma’lumot">{"".join(f'<a href="{up}malumot/{k}.html">{t}</a>' for k,t in INFO)}</nav></div></footer>'
+def sub(up,body): return f'<header class="teal" style="padding:0 max(5vw,16px)"><div class="in">{top(up)}</div></header><main class="band"><div class="in">{body}</div></main>{foot(up)}'
+
+# "türk bitig": ustunlar o'ngdan chapga o'qiladi
+def runes(xt,xb,y,step,size,fill):
+    t=''.join(f'<text x="{x}" y="{y+i*step}">{unicodedata.lookup("OLD TURKIC LETTER ORKHON "+n)}</text>' for x,ns in [(xt,['AET','OE','AER','AEK']),(xb,['AEB','I','AET','AEG'])] for i,n in enumerate(ns))
+    return f'<g font-family="Noto Sans Old Turkic" font-size="{size}" text-anchor="middle" fill="{fill}">{t}</g>'
+grass=''.join(f'M{x} 620q{(x*7)%13-6} -{14+(x*5)%17} {(x*3)%19-9} -{24+(x*11)%23}' for x in range(6,1600,17))
+SCENE=f'''<svg class="scene" viewBox="0 0 1600 620" role="img" aria-label="Dashtdagi qadimgi turkiy bitiktosh, orqada quyosh va tog‘lar"><defs><linearGradient id="st" x1="0" x2="1"><stop stop-color="#fbe8c6"/><stop offset="1" stop-color="#d8b684"/></linearGradient><linearGradient id="mt" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#1f7f84"/><stop offset="1" stop-color="#4bb0ab"/></linearGradient><clipPath id="cp"><path d="M1096 556L1112 168Q1118 84 1214 80T1318 168L1332 556Z"/></clipPath></defs>
+<circle cx="1370" cy="236" r="122" fill="#f3b84c"/><circle cx="1370" cy="236" r="96" fill="#fbd078"/>
+<path d="M0 520L150 446L250 484L420 398L560 470L700 424L850 486L1010 380L1120 452L1290 352L1440 446L1600 372V620H0Z" fill="url(#mt)"/>
+<path d="M0 540Q200 486 420 520T880 516T1300 500T1600 516V620H0Z" fill="#127077"/><path d="M0 578Q260 528 560 562T1120 548T1600 562V620H0Z" fill="#00454d"/>
+<path d="M1318 560L1600 600V620H1200Z" fill="#00353c"/>
+<path d="M1318 168Q1346 180 1350 214L1368 556H1328Z" fill="#a17747"/><path d="M1096 556L1112 168Q1118 84 1214 80T1318 168L1332 556Z" fill="url(#st)"/>
+<g clip-path="url(#cp)"><path d="M1290 80H1340V560H1306Z" fill="#c79f68" opacity=".55"/></g>
+<path d="M1112 168Q1118 84 1214 80T1318 168" fill="none" stroke="#fff6e2" stroke-width="6"/>
+<g fill="none" stroke="#a17747" stroke-width="5" stroke-linecap="round"><path d="M1214 170V146C1214 116 1176 116 1176 142c0 18 24 18 24 2M1214 146C1214 116 1252 116 1252 142c0 18-24 18-24 2"/></g>
+<path d="M1134 188H1296M1214 206V524" stroke="#a17747" stroke-width="2.5"/><g transform="translate(2 3)">{runes(1256,1174,262,80,66,'#fff6e2')}</g>{runes(1256,1174,262,80,66,'#6d3b22')}
+<path d="M1062 552H1386L1404 612H1044Z" fill="#b98f58"/><path d="M1062 552H1386L1389 562H1059Z" fill="#fbe8c6"/><path d="{grass}" fill="none" stroke="#0b6a6d" stroke-width="3" stroke-linecap="round"/></svg>'''
+def cover(s):
+    w=J['nom'].split(); k=(len(w)+1)//2; l=[' '.join(w[:k]),' '.join(w[k:])]
+    horns=''.join(f'<path transform="translate({x} 4)" d="M14 14V8C14 1 6 1 6 7c0 3 4 3 4 0M14 8C14 1 22 1 22 7c0 3-4 3-4 0"/>' for x in range(3,220,28))
+    return f'''<svg class="cover" viewBox="0 0 230 325" role="img" aria-label="{s['yil']}-yil {s['son']}-son muqovasi"><rect width="230" height="325" fill="#00545d"/><rect width="230" height="22" fill="#b3202c"/><g fill="none" stroke="#f3e2c7" stroke-width="1.8" stroke-linecap="round">{horns}</g><circle cx="166" cy="182" r="40" fill="#f3b84c"/><path d="M0 262L38 236L74 254L120 226L168 256L230 222V325H0Z" fill="#2f8f91"/><path d="M0 284Q80 262 150 276T230 268V325H0Z" fill="#003a41"/><path d="M158 170Q170 174 171 188L176 292H164Z" fill="#a17747"/><path d="M78 292L84 170Q86 144 122 143Q156 144 158 170L164 292Z" fill="#f0d8ae"/><path d="M64 290H188L194 306H58Z" fill="#b98f58"/>{runes(138,104,186,28,25,'#6d3b22')}<g fill="#fff" font-family="Source Serif 4,Georgia,serif" font-weight="700" font-size="23"><text x="18" y="56">{e(l[0])}</text><text x="18" y="82">{e(l[1])}</text></g><text x="18" y="109" fill="#f3b84c" font-family="Source Sans 3,sans-serif" font-weight="600" font-size="15">{s['yil']}-yil, {s['son']}-son</text><path d="M7 0V325" stroke="#0003" stroke-width="2"/></svg>'''
+def row(m,up=''): return f'''<article class="art"><div class="m"><span class="tag">{e(m['bolim'])}</span><h3><a href="{up}maqola/{m['id']}.html">{e(m['sarlavha'])}</a></h3><span>{e(', '.join(m['mualliflar']))}</span><p class="note">{e(m['annotatsiya'])}</p></div><span class="note b">{m['bet'][0]}–{m['bet'][1]}-b.</span></article>'''
+def issue(s,up='',h='h2'): return f'''<div class="issue">{cover(s)}<div><div class="head"><{h}>{s['yil']}-yil, {s['son']}-son</{h}><span class="note">{e(s.get('holat',''))}</span></div>{''.join(row(m,up) for m in s['maqolalar'])}</div></div>'''
+NOTE='<p class="note" style="margin-bottom:22px">Quyidagi maqolalar ko‘rinish uchun namuna, haqiqiy nashr emas.</p>'
+SEND=f'https://t.me/{e(tg)}' if tg else '#aloqa'
+ic=lambda d:f'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 1L63 32L32 63L1 32Z" fill="#00545d"/><g fill="none" stroke="#f3e2c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">{d}</g></svg>'
+yon=''.join(f'<div>{ic(d)}<h3>{a}</h3><p>{b}</p></div>' for a,b,d in [
+ ('Tilshunoslik','Leksikologiya, frazeologiya, grammatika, onomastika, dialektologiya va turkiy tillarning qiyosiy tadqiqi.','<path d="M18 23H46V39H33L25 46V39H18ZM25 31H39"/>'),
+ ('Adabiyotshunoslik','Mumtoz va zamonaviy adabiyot, folklor, poetika, badiiy matn tahlili va badiiy tarjima.','<path d="M32 25V45M32 25Q25 20 17 22V42Q25 40 32 45Q39 40 47 42V22Q39 20 32 25"/>'),
+ ('Til o‘qitish metodikasi','Ona tili va adabiyot darslari, oliy ta’limda til o‘qitish, o‘quv lug‘atlari va darsliklar.','<path d="M15 28L32 20L49 28L32 36ZM22 32V41Q32 48 42 41V32M49 28V39"/>')])
+spec=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in [('Fayl','Word, Times New Roman, 14 pt, oraliq 1,5'),('Hajmi','5–12 bet'),('Tuzilishi','Kirish, metodlar, natijalar, muhokama, xulosa (IMRAD)'),('Annotatsiya','150–200 so‘z, 5–8 ta kalit so‘z, o‘zbek va ingliz tillarida'),('Muallif','To‘liq ismi, ish yoki o‘qish joyi, elektron pochtasi, bo‘lsa ORCID raqami'),('Adabiyotlar','Matndagi har bir iqtibosning manbasi ro‘yxatda bo‘lishi shart')])
+board=''.join(f'<div><dt>{e(a)}</dt><dd>{e(b) or "Tasdiqlanmoqda"}</dd></div>' for a,b in J['tahririyat'])
+desc=f'{N} jurnalining sayti: yangi son maqolalari, yo‘nalishlar, mualliflar uchun talablar, taqriz tartibi, tahririyat va aloqa. Feruza rangli, dashtdagi bitiktosh manzarasi tushirilgan ilmiy jurnal sahifasi.'
+index=f'''<header class="hero teal">{SCENE}<div class="in">{top(home=True)}<div class="lead"><h1>{N}</h1><p>O‘zbek, qoraqalpoq va boshqa turkiy tillar, adabiyot hamda til o‘qitish metodikasi bo‘yicha ilmiy-elektron jurnal.</p><a class="btn" href="{SEND}">Maqola yuborish</a><p class="sun">Birinchi son mualliflar uchun bepul.</p></div></div></header><div class="naqsh"></div>
+<main><section class="band" id="son"><div class="in">{NOTE if namuna(cur['maqolalar']) else ''}{issue(cur)}</div></section>
+<section class="band sand"><div class="in"><h2>Qaysi mavzularni qabul qilamiz</h2><div class="three">{yon}</div></div></section>
+<section class="band" id="talablar"><div class="in two"><div><h2>Maqolaga talablar</h2><dl class="spec">{spec}</dl></div><div><h2>Muallif nimani tasdiqlaydi</h2><ul><li>Maqola uning o‘z ishi va boshqa jurnalga yuborilmagan.</li><li>Hammualliflarning barchasi nashrga rozi.</li><li>Sun’iy intellektdan foydalangan bo‘lsa, qayerda ishlatganini yozadi.</li><li>Maqola ochiq kirishda chiqadi, mualliflik huquqi muallifda qoladi.</li></ul></div></div></section>
+<section class="band teal" id="taqriz"><div class="in"><h2>Maqola qanday yo‘ldan o‘tadi</h2><ol class="steps"><li><b>Qabul</b>Tahririyat maqolaning mavzusi va talablarga mosligini ko‘radi.</li><li><b>Tekshiruv</b>Matn antiplagiat dasturidan o‘tkaziladi.</li><li><b>Taqriz</b>Muallif ismini ko‘rmagan mutaxassis 7–10 kunda xulosa beradi.</li><li><b>Nashr</b>Qabul qilingan maqola saytga va Zenodo bazasiga joylanadi, DOI oladi.</li></ol></div></section>
+<section class="band" id="tahririyat"><div class="in"><div class="head"><h2>Tahririyat</h2></div><dl class="board">{board}</dl></div></section></main>{foot()}'''
+(O/'index.html').write_text(page(N,index,extra=f'<meta name="claude:search" content="{desc}">\n<meta name="description" content="{desc}">\n'),'utf8')
+for s in S:
+    (O/'son'/f"{s['yil']}-{s['son']}.html").write_text(page(f"{N}, {s['yil']}-yil {s['son']}-son",sub('../',(NOTE if namuna(s['maqolalar']) else '')+issue(s,'../','h1')),'../'),'utf8')
+g=''.join(f'<a href="son/{s["yil"]}-{s["son"]}.html">{cover(s)}<span>{s["yil"]}-yil, {s["son"]}-son<br><span class="note">{len(s["maqolalar"])} ta {"namuna " if namuna(s["maqolalar"]) else ""}maqola</span></span></a>' for s in reversed(S))
+(O/'arxiv.html').write_text(page(f'{N}, arxiv',sub('',f'<div class="head"><h1>Sonlar arxivi</h1></div><div class="years">{g}</div>')),'utf8')
+for s,m in allm:
+    t=e(m['sarlavha']); g=[('title',m['sarlavha'])]+[('author',a) for a in m['mualliflar']]+[('publication_date',m['sana']),('journal_title',J['nom']),('volume',s['yil']),('issue',s['son']),('firstpage',m['bet'][0]),('lastpage',m['bet'][1]),('language',m['til'])]
+    if J['issn']: g.append(('issn',J['issn']))
+    if m['doi']: g.append(('doi',m['doi']))
+    if m['pdf']: g.append(('pdf_url',J['manzil']+'pdf/'+m['pdf']))
+    meta='<meta name="robots" content="noindex">\n' if m.get('namuna') else ''.join(f'<meta name="citation_{k}" content="{e(str(v))}">\n' for k,v in g)
+    doi=f'<a href="https://doi.org/{e(m["doi"])}">{e(m["doi"])}</a>' if m['doi'] else 'Nashrdan keyin beriladi'
+    pdf=f'<a class="btn" style="justify-self:start" href="../pdf/{e(m["pdf"])}">PDF faylni ochish</a>' if m['pdf'] else ''
+    refs='<h2>Adabiyotlar</h2><ol>'+''.join(f'<li>{e(r)}</li>' for r in m['adabiyotlar'])+'</ol>' if m['adabiyotlar'] else ''
+    cite=f"{', '.join(m['mualliflar'])}. {m['sarlavha']} // {J['nom']}. – {s['yil']}. – № {s['son']}. – B. {m['bet'][0]}–{m['bet'][1]}."
+    b=f'''<div class="paper"><div>{'<p class="note">Namuna maqola, haqiqiy nashr emas.</p>' if m.get('namuna') else ''}<span class="tag">{e(m['bolim'])}</span><h1>{t}</h1><p><b>{e(', '.join(m['mualliflar']))}</b><br><span class="note">{e(m['ish_joyi'])}</span></p>{pdf}<h2>Annotatsiya</h2><p>{e(m['annotatsiya'])}</p><p><b>Kalit so‘zlar:</b> {e(', '.join(m['kalit']))}</p><div class="box"><b>Iqtibos uchun</b><p>{e(cite)}</p></div>{refs}</div><aside><a href="../son/{s['yil']}-{s['son']}.html">{cover(s)}</a><p><b>{s['yil']}-yil, {s['son']}-son</b><br>{m['bet'][0]}–{m['bet'][1]}-betlar<br><b>DOI:</b> {doi}</p></aside></div>'''
+    (O/'maqola'/f"{m['id']}.html").write_text(page(t,sub('../',b),'../',meta),'utf8')
+
+T={'oquvchilarga':"""<p>Jurnaldagi barcha maqolalar ochiq. O‘qish va PDF faylni yuklab olish uchun ro‘yxatdan o‘tish ham, to‘lov ham kerak emas.</p>
+<h2>Maqolani qanday topasiz</h2><ul><li>Eng so‘nggi maqolalar bosh sahifadagi <a href="../index.html#son">yangi son</a> bo‘limida.</li><li>Oldingi sonlar <a href="../arxiv.html">arxivda</a>, muqovasi bilan turadi.</li><li>Har bir maqola sahifasida annotatsiya, kalit so‘zlar va PDF bor.</li></ul>
+<h2>Maqoladan foydalanish</h2><p>Iqtibos olsangiz, manbani ko‘rsating. Tayyor havola har bir maqola sahifasidagi “Iqtibos uchun” qismida yozilgan.</p>
+<h2>Xato topsangiz</h2><p>Maqolada xato yoki manbasi ko‘rsatilmagan matn uchrasa, <a href="../index.html#aloqa">tahririyatga yozing</a>. Tahririyat tekshirib, kerak bo‘lsa tuzatish e’lon qiladi.</p>""",
+'mualliflarga':"""<p>Jurnal tilshunoslik, adabiyotshunoslik va til o‘qitish metodikasi bo‘yicha ilgari chop etilmagan maqolalarni qabul qiladi.</p>
+<h2>Yuborishdan oldin tekshiring</h2><ul><li>Maqola <a href="../index.html#talablar">talablarga</a> mos: hajmi, tuzilishi, annotatsiyasi.</li><li>Barcha hammualliflarning ismi va ish joyi to‘liq yozilgan.</li><li>Matndagi har bir iqtibosning manbasi ro‘yxatda bor.</li><li>Maqola boshqa jurnalda ko‘rib chiqilayotgani yo‘q.</li></ul>
+<h2>Yuborgandan keyin</h2><p>Maqola antiplagiat tekshiruvi va taqrizdan o‘tadi. Taqriz xulosasi 7–10 kunda beriladi: qabul qilinadi, tuzatishga qaytariladi yoki rad etiladi. Batafsil: <a href="../index.html#taqriz">taqriz tartibi</a>.</p>
+<h2>Huquq va to‘lov</h2><p>Mualliflik huquqi muallifda qoladi. Chiqqan maqolangizni o‘z sahifangizga yoki ResearchGate’ga joylashingiz mumkin. Birinchi son mualliflar uchun bepul.</p>""",
+'kutubxonachilarga':"""<p>Kutubxonalar jurnalni o‘z elektron katalogiga va foydali manbalar ro‘yxatiga bepul qo‘shishi mumkin. Obuna yoki shartnoma talab qilinmaydi.</p>
+<h2>Katalog uchun ma’lumot</h2><dl class="spec"><div><dt>Nomi</dt><dd>@N</dd></div><div><dt>Turi</dt><dd>Ilmiy-elektron jurnal, ochiq kirish</dd></div><div><dt>Yo‘nalishi</dt><dd>Filologiya, til o‘qitish metodikasi</dd></div><div><dt>ISSN</dt><dd>@I</dd></div><div><dt>Sonlari</dt><dd><a href="../arxiv.html">Arxiv sahifasi</a></dd></div></dl>
+<h2>Saqlanishi</h2><p>Nashr etilgan maqolalar saytdan tashqari Zenodo bazasiga ham joylanadi va DOI oladi. Shu tufayli sayt manzili o‘zgarsa ham, maqolani DOI orqali topish mumkin.</p>"""}
+for k,t in INFO:
+    x=T[k].replace('@N',N).replace('@I',e(J['issn']) or 'Hali olinmagan')
+    (O/'malumot'/f'{k}.html').write_text(page(f'{t}, {N}',sub('../',f'<div class="info"><h1>{t}</h1>{x}</div>'),'../'),'utf8')
