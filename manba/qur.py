@@ -26,6 +26,7 @@ p{margin:0;max-width:66ch}a{color:var(--link)}:focus-visible{outline:3px solid v
 .teal{background:var(--teal);color:#fff}.teal a{color:#fff}
 .naqsh{height:52px;background:var(--red) NAQSH1 center/72px 36px repeat-x}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:var(--red);color:#fff!important;text-decoration:none;font-weight:600;border-radius:3px;transition:background .2s}.btn:hover{background:#8f1722}
+nav .til{border:1px solid #ffffff80;border-radius:3px;min-height:34px;padding:0 12px;align-self:center}
 .note{color:var(--soft);font-size:15px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding:14px 0}
 .logo{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font:700 19px/1.1 "Source Serif 4",Georgia,serif}.logo img{width:52px;height:52px;flex:none}
@@ -64,12 +65,12 @@ ul,ol{margin:0;padding-left:20px}li{overflow-wrap:anywhere;margin:9px 0;max-widt
 import hashlib
 VER=hashlib.md5(CSS.encode()).hexdigest()[:8]
 F='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;600&family=Noto+Sans+Old+Turkic&display=swap">'
-def page(title,body,up='',extra='',cls=''):
-    return f'<!DOCTYPE html>\n<html lang="uz">\n<head>\n<meta charset="utf-8">\n<title>{title}</title>\n{extra}<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="icon" type="image/png" href="{up}rasm/belgi-64.png">\n{F}\n<link rel="stylesheet" href="{up}sayt.css?v={VER}">\n</head>\n<body{cls}>\n{body}\n</body>\n</html>\n'
+def page(title,body,up='',extra='',cls='',lang='uz'):
+    return f'<!DOCTYPE html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n<title>{title}</title>\n{extra}<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="icon" type="image/png" href="{up}rasm/belgi-64.png">\n{F}\n<link rel="stylesheet" href="{up}sayt.css?v={VER}">\n</head>\n<body{cls}>\n{body}\n</body>\n</html>\n'
 LOGO=lambda up: f'<img src="{up}rasm/belgi.webp" width="52" height="52" alt="">'
 def top(up='',home=False):
     h='' if home else up+'index.html'
-    links=''.join(f'<a href="{u}">{t}</a>' for u,t in [(h+'#son','Yangi son'),(up+'arxiv.html','Arxiv'),(h+'#talablar','Mualliflarga'),(h+'#taqriz','Taqriz'),(h+'#tahririyat','Tahririyat'),(h+'#aloqa','Aloqa')])
+    links=''.join(f'<a href="{u}">{t}</a>' for u,t in [(h+'#son','Yangi son'),(up+'arxiv.html','Arxiv'),(h+'#talablar','Mualliflarga'),(h+'#taqriz','Taqriz'),(h+'#tahririyat','Tahririyat'),(h+'#aloqa','Aloqa')])+f'<a class="til" lang="en" href="{up}en/index.html">English</a>'
     return f'<div class="top"><a class="logo" href="{up}index.html">{LOGO(up)}{N}</a><nav aria-label="Bo‘limlar">{links}</nav></div>'
 con=''.join(f'<div><dt>{a}</dt><dd>{b or c}</dd></div>' for a,b,c in [('Elektron pochta',J['email'] and f'<a href="mailto:{e(J["email"])}">{e(J["email"])}</a>','Tez orada'),('Telegram',tg and f'<a href="https://t.me/{e(tg)}">@{e(tg)}</a>','Tez orada'),('ISSN',e(J['issn']),'Hali olinmagan')])
 INFO=[('oquvchilarga','O‘quvchilarga'),('mualliflarga','Mualliflarga'),('kutubxonachilarga','Kutubxonachilarga')]
@@ -109,7 +110,7 @@ index=f'''<header class="hero teal"><div class="in">{top(home=True)}<div class="
 <section class="band" id="talablar"><div class="in two"><div><h2>Maqolaga talablar</h2><dl class="spec">{spec}</dl></div><div><h2>Muallif nimani tasdiqlaydi</h2><ul><li>Maqola uning o‘z ishi va boshqa jurnalga yuborilmagan.</li><li>Hammualliflarning barchasi nashrga rozi.</li><li>Sun’iy intellektdan foydalangan bo‘lsa, qayerda ishlatganini yozadi.</li><li>Maqola ochiq kirishda chiqadi, mualliflik huquqi muallifda qoladi.</li></ul></div></div></section>
 <section class="band teal" id="taqriz"><div class="in"><h2>Maqola qanday yo‘ldan o‘tadi</h2><ol class="steps"><li><b>Qabul</b>Tahririyat maqolaning mavzusi va talablarga mosligini ko‘radi.</li><li><b>Tekshiruv</b>Matn antiplagiat dasturidan o‘tkaziladi.</li><li><b>Taqriz</b>Muallif ismini ko‘rmagan mutaxassis 7–10 kunda xulosa beradi.</li><li><b>Nashr</b>Qabul qilingan maqola saytga va Zenodo bazasiga joylanadi, DOI oladi.</li></ol></div></section>
 <section class="band" id="tahririyat"><div class="in"><div class="head"><h2>Tahririyat</h2></div><dl class="board">{board}</dl></div></section></main>{foot()}'''
-(O/'index.html').write_text(page(N,index,extra=f'<meta name="claude:search" content="{desc}">\n<meta name="description" content="{desc}">\n',cls=' class="bosh"'),'utf8')
+(O/'index.html').write_text(page(N,index,extra=f'<meta name="claude:search" content="{desc}">\n<meta name="description" content="{desc}">\n<link rel="alternate" hreflang="en" href="{J["manzil"]}en/">\n',cls=' class="bosh"'),'utf8')
 for s in S:
     (O/'son'/f"{s['yil']}-{s['son']}.html").write_text(page(f"{N}, {s['yil']}-yil {s['son']}-son",sub('../',izoh(s['maqolalar'])+issue(s,'../','h1')),'../'),'utf8')
 g=''.join(f'<a href="son/{s["yil"]}-{s["son"]}.html">{cover(s)}<span>{s["yil"]}-yil, {s["son"]}-son<br><span class="note">{len(s["maqolalar"])} ta {"namuna " if namuna(s["maqolalar"]) else ""}maqola</span></span></a>' for s in reversed(S))
@@ -141,3 +142,28 @@ T={'oquvchilarga':"""<p>Jurnaldagi barcha maqolalar ochiq. O‘qish va PDF fayln
 for k,t in INFO:
     x=T[k].replace('@N',N).replace('@I',e(J['issn']) or 'Hali olinmagan')
     (O/'malumot'/f'{k}.html').write_text(page(f'{t}, {N}',sub('../',f'<div class="info"><h1>{t}</h1>{x}</div>'),'../'),'utf8')
+
+# Inglizcha bosh sahifa
+(O/'en').mkdir()
+EN='Problems of Turkic Philology'
+etop='<div class="top"><a class="logo" href="index.html">'+LOGO('../')+EN+'</a><nav aria-label="Sections">'+''.join(f'<a href="{u}">{t}</a>' for u,t in [('#issue','Current issue'),('#authors','For authors'),('#review','Peer review'),('#board','Editorial board'),('#contact','Contact')])+'<a class="til" lang="uz" href="../index.html">O‘zbekcha</a></nav></div>'
+import re as _re
+icons=_re.findall(r'<svg viewBox="0 0 64 64".*?</svg>',yon)
+eyon=''.join(f'<div>{i}<h3>{a}</h3><p>{b}</p></div>' for i,(a,b) in zip(icons,[('Linguistics','Lexicology, phraseology, grammar, onomastics, dialectology and comparative study of the Turkic languages.'),('Literary studies','Classical and modern literature, folklore, poetics, textual analysis and literary translation.'),('Language teaching','Teaching the mother tongue and literature, university language teaching, learner’s dictionaries and textbooks.')]))
+etil=''.join(f'<li><img src="../rasm/til/{k}.svg" width="32" height="24" alt="">{n}</li>' for k,n in [('uz','Uzbek'),('qq','Karakalpak'),('kz','Kazakh'),('kg','Kyrgyz'),('tm','Turkmen'),('tr','Turkish'),('az','Azerbaijani')])
+espec=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in [('File','Word, Times New Roman, 14 pt, 1.5 line spacing'),('Length','5–12 pages'),('Structure','Introduction, methods, results, discussion, conclusion (IMRaD)'),('Abstract','150–200 words with 5–8 keywords, in Uzbek and English'),('Author','Full name, affiliation, email and, if available, ORCID iD'),('References','Every source cited in the text must appear in the reference list')])
+roles=['Editor-in-chief','Executive secretary','Uzbek linguistics','Karakalpak linguistics','Literary studies','Language teaching']
+assert len(roles)==len(J['tahririyat'])
+eboard=''.join(f'<div><dt>{a}</dt><dd>{e(b[1]) or "To be confirmed"}</dd></div>' for a,b in zip(roles,J['tahririyat']))
+econ=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in [('Email',f'<a href="mailto:{e(J["email"])}">{e(J["email"])}</a>'),('Telegram',f'<a href="https://t.me/{e(tg)}">@{e(tg)}</a>'),('ISSN',e(J['issn']) or 'Not yet assigned')])
+ecov=cover(cur,'../').replace(f'{cur["yil"]}-yil {cur["son"]}-son muqovasi',f'Cover of issue {cur["son"]}, {cur["yil"]}')
+edesc='Problems of Turkic Philology (Turkiy filologiya masalalari), an open access online journal from Nukus, Uzbekistan: scope, author guidelines, peer review, editorial board and contact details.'
+ebody=f'''<header class="hero teal"><div class="in">{etop}<div class="lead"><h1>{EN}</h1><p>An open access online journal on Uzbek, Karakalpak and other Turkic languages, literature and language teaching.</p><a class="btn" href="{SEND if tg else '#contact'}">Submit an article</a><p class="sun">No fee for authors in the first issue.</p></div></div>{SCENE.replace('rasm/','../rasm/').replace('Moviy gumbazli me’moriy obida, qadimgi qo‘lyozma, bitiktosh va elektron jurnal sahifasi','A blue-domed monument, an old manuscript, an inscribed stone and an online journal page')}</header><div class="naqsh"></div>
+<section class="tillar" aria-label="Languages the journal studies"><div class="in"><span>Turkic languages</span><ul>{etil}</ul></div></section>
+<main><section class="band" id="issue"><div class="in"><div class="issue">{ecov}<div class="info"><h2 style="margin:0;font-size:clamp(28px,3.6vw,40px)">Issue {cur['son']}, {cur['yil']}</h2><p>The first issue is in preparation. Each published article will have its own page with an English abstract, keywords, a DOI and a free PDF.</p><p>The journal’s Uzbek title is <i lang="uz">{N}</i>.</p></div></div></div></section>
+<section class="band sand"><div class="in"><h2>What we publish</h2><div class="three">{eyon}</div></div></section>
+<section class="band" id="authors"><div class="in two"><div><h2>Author guidelines</h2><dl class="spec">{espec}</dl></div><div><h2>What authors confirm</h2><ul><li>The article is their own work and is not under review elsewhere.</li><li>All co-authors agree to its publication.</li><li>Any use of artificial intelligence is stated in the article.</li><li>The article will be open access, and copyright stays with the author.</li></ul></div></div></section>
+<section class="band teal" id="review"><div class="in"><h2>How an article is reviewed</h2><ol class="steps"><li><b>Submission</b>The editors check the topic and the guidelines.</li><li><b>Similarity check</b>The text is run through plagiarism detection software.</li><li><b>Peer review</b>A specialist who does not see the author’s name reports within 7–10 days.</li><li><b>Publication</b>The accepted article goes online here and on Zenodo, and receives a DOI.</li></ol></div></section>
+<section class="band" id="board"><div class="in"><div class="head"><h2>Editorial board</h2></div><dl class="board">{eboard}</dl></div></section></main>
+<div class="naqsh"></div><footer class="band teal" id="contact"><div class="in"><div class="head"><h2>Contact</h2></div><dl class="board">{econ}</dl><p style="margin-top:28px">Nukus, Republic of Karakalpakstan, Uzbekistan</p></div></footer>'''
+(O/'en'/'index.html').write_text(page(EN,ebody,'../',extra=f'<meta name="description" content="{edesc}">\n<link rel="alternate" hreflang="uz" href="{J["manzil"]}">\n',cls=' class="bosh"',lang='en'),'utf8')

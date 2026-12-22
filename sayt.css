@@ -8,6 +8,7 @@ p{margin:0;max-width:66ch}a{color:var(--link)}:focus-visible{outline:3px solid v
 .teal{background:var(--teal);color:#fff}.teal a{color:#fff}
 .naqsh{height:52px;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cg fill='none' stroke='%23f3e2c7' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M36 32V17C36 3 17 3 17 15c0 8 11 8 11 1M36 17C36 3 55 3 55 15c0 8-11 8-11 1'/%3E%3C/g%3E%3Cpath d='M0 11l7 7-7 7zM72 11l-7 7 7 7z' fill='%23f3e2c7'/%3E%3C/svg%3E") center/72px 36px repeat-x}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:var(--red);color:#fff!important;text-decoration:none;font-weight:600;border-radius:3px;transition:background .2s}.btn:hover{background:#8f1722}
+nav .til{border:1px solid #ffffff80;border-radius:3px;min-height:34px;padding:0 12px;align-self:center}
 .note{color:var(--soft);font-size:15px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding:14px 0}
 .logo{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font:700 19px/1.1 "Source Serif 4",Georgia,serif}.logo img{width:52px;height:52px;flex:none}
