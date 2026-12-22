@@ -26,11 +26,11 @@ p{margin:0;max-width:66ch}a{color:var(--link)}:focus-visible{outline:3px solid v
 .teal{background:var(--teal);color:#fff}.teal a{color:#fff}
 .naqsh{height:52px;background:var(--red) NAQSH1 center/72px 36px repeat-x}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:var(--red);color:#fff!important;text-decoration:none;font-weight:600;border-radius:3px;transition:background .2s}.btn:hover{background:#8f1722}
-nav .til{border:1px solid #ffffff80;border-radius:3px;min-height:34px;padding:0 12px;align-self:center}
+.tl{display:inline-flex;align-self:center;border:1px solid #ffffff80;border-radius:3px;overflow:hidden}.tl a,.tl b{display:inline-flex;align-items:center;min-height:34px;padding:0 10px;font-size:14px;font-weight:600}.tl b{background:#fff;color:#07545c}
 .note{color:var(--soft);font-size:15px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding:14px 0}
 .logo{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font:700 19px/1.1 "Source Serif 4",Georgia,serif}.logo img{width:52px;height:52px;flex:none}
-nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 transparent}nav a:hover{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:7px}
+nav{display:flex;flex-wrap:wrap;gap:0 18px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 transparent}nav a:hover{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:7px}
 .hero{position:relative;overflow:clip;padding:0 max(5vw,16px);background:#0e4146}
 .hero .in{position:relative;z-index:1;min-height:clamp(560px,54vw,840px);display:flex;flex-direction:column}
 .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;display:block}
@@ -68,9 +68,10 @@ F='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+
 def page(title,body,up='',extra='',cls='',lang='uz'):
     return f'<!DOCTYPE html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n<title>{title}</title>\n{extra}<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="icon" type="image/png" href="{up}rasm/belgi-64.png">\n{F}\n<link rel="stylesheet" href="{up}sayt.css?v={VER}">\n</head>\n<body{cls}>\n{body}\n</body>\n</html>\n'
 LOGO=lambda up: f'<img src="{up}rasm/belgi.webp" width="52" height="52" alt="">'
+def tillar(cur,up): return '<span class="tl">'+''.join(f'<b aria-current="true">{k.upper()}</b>' if k==cur else f'<a lang="{k}" title="{t}" href="{up}{h}">{k.upper()}</a>' for k,t,h in [('uz','O‘zbekcha','index.html'),('ru','Русский','ru/index.html'),('en','English','en/index.html')])+'</span>'
 def top(up='',home=False):
     h='' if home else up+'index.html'
-    links=''.join(f'<a href="{u}">{t}</a>' for u,t in [(h+'#son','Yangi son'),(up+'arxiv.html','Arxiv'),(h+'#talablar','Mualliflarga'),(h+'#taqriz','Taqriz'),(h+'#tahririyat','Tahririyat'),(h+'#aloqa','Aloqa')])+f'<a class="til" lang="en" href="{up}en/index.html">English</a>'
+    links=''.join(f'<a href="{u}">{t}</a>' for u,t in [(h+'#son','Yangi son'),(up+'arxiv.html','Arxiv'),(h+'#talablar','Mualliflarga'),(h+'#taqriz','Taqriz'),(h+'#tahririyat','Tahririyat'),(h+'#aloqa','Aloqa')])+tillar('uz',up)
     return f'<div class="top"><a class="logo" href="{up}index.html">{LOGO(up)}{N}</a><nav aria-label="Bo‘limlar">{links}</nav></div>'
 con=''.join(f'<div><dt>{a}</dt><dd>{b or c}</dd></div>' for a,b,c in [('Elektron pochta',J['email'] and f'<a href="mailto:{e(J["email"])}">{e(J["email"])}</a>','Tez orada'),('Telegram',tg and f'<a href="https://t.me/{e(tg)}">@{e(tg)}</a>','Tez orada'),('ISSN',e(J['issn']),'Hali olinmagan')])
 INFO=[('oquvchilarga','O‘quvchilarga'),('mualliflarga','Mualliflarga'),('kutubxonachilarga','Kutubxonachilarga')]
@@ -102,6 +103,7 @@ yon=''.join(f'<div>{ic(d)}<h3>{a}</h3><p>{b}</p></div>' for a,b,d in [
 spec=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in [('Fayl','Word, Times New Roman, 14 pt, oraliq 1,5'),('Hajmi','5–12 bet'),('Tuzilishi','Kirish, metodlar, natijalar, muhokama, xulosa (IMRAD)'),('Annotatsiya','150–200 so‘z, 5–8 ta kalit so‘z, o‘zbek va ingliz tillarida'),('Muallif','To‘liq ismi, ish yoki o‘qish joyi, elektron pochtasi, bo‘lsa ORCID raqami'),('Adabiyotlar','Matndagi har bir iqtibosning manbasi ro‘yxatda bo‘lishi shart')])
 TIL=''.join(f'<li><img src="rasm/til/{k}.svg" width="32" height="24" alt="">{n}</li>' for k,n in [('uz','O‘zbek'),('qq','Qoraqalpoq'),('kz','Qozoq'),('kg','Qirg‘iz'),('tm','Turkman'),('tr','Turk'),('az','Ozarbayjon')])
 board=''.join(f'<div><dt>{e(a)}</dt><dd>{e(b) or "Tasdiqlanmoqda"}</dd></div>' for a,b in J['tahririyat'])
+ALT=''.join(f'<link rel="alternate" hreflang="{k}" href="{J["manzil"]}{h}">\n' for k,h in [('uz',''),('ru','ru/'),('en','en/')])
 desc=f'{N} jurnalining sayti: yangi son maqolalari, yo‘nalishlar, mualliflar uchun talablar, taqriz tartibi, tahririyat va aloqa. To‘q feruza rangli, gumbaz, qo‘lyozma va bitiktosh rasmi tushirilgan ilmiy jurnal sahifasi.'
 index=f'''<header class="hero teal"><div class="in">{top(home=True)}<div class="lead"><h1>{N}</h1><p>O‘zbek, qoraqalpoq va boshqa turkiy tillar, adabiyot hamda til o‘qitish metodikasi bo‘yicha ilmiy-elektron jurnal.</p><a class="btn" href="{SEND}">Maqola yuborish</a><p class="sun">Birinchi son mualliflar uchun bepul.</p></div></div>{SCENE}</header><div class="naqsh"></div>
 <section class="tillar" aria-label="Jurnal o‘rganadigan tillar"><div class="in"><span>Turkiy tillar</span><ul>{TIL}</ul></div></section>
@@ -110,7 +112,7 @@ index=f'''<header class="hero teal"><div class="in">{top(home=True)}<div class="
 <section class="band" id="talablar"><div class="in two"><div><h2>Maqolaga talablar</h2><dl class="spec">{spec}</dl></div><div><h2>Muallif nimani tasdiqlaydi</h2><ul><li>Maqola uning o‘z ishi va boshqa jurnalga yuborilmagan.</li><li>Hammualliflarning barchasi nashrga rozi.</li><li>Sun’iy intellektdan foydalangan bo‘lsa, qayerda ishlatganini yozadi.</li><li>Maqola ochiq kirishda chiqadi, mualliflik huquqi muallifda qoladi.</li></ul></div></div></section>
 <section class="band teal" id="taqriz"><div class="in"><h2>Maqola qanday yo‘ldan o‘tadi</h2><ol class="steps"><li><b>Qabul</b>Tahririyat maqolaning mavzusi va talablarga mosligini ko‘radi.</li><li><b>Tekshiruv</b>Matn antiplagiat dasturidan o‘tkaziladi.</li><li><b>Taqriz</b>Muallif ismini ko‘rmagan mutaxassis 7–10 kunda xulosa beradi.</li><li><b>Nashr</b>Qabul qilingan maqola saytga va Zenodo bazasiga joylanadi, DOI oladi.</li></ol></div></section>
 <section class="band" id="tahririyat"><div class="in"><div class="head"><h2>Tahririyat</h2></div><dl class="board">{board}</dl></div></section></main>{foot()}'''
-(O/'index.html').write_text(page(N,index,extra=f'<meta name="claude:search" content="{desc}">\n<meta name="description" content="{desc}">\n<link rel="alternate" hreflang="en" href="{J["manzil"]}en/">\n',cls=' class="bosh"'),'utf8')
+(O/'index.html').write_text(page(N,index,extra=f'<meta name="claude:search" content="{desc}">\n<meta name="description" content="{desc}">\n{ALT}',cls=' class="bosh"'),'utf8')
 for s in S:
     (O/'son'/f"{s['yil']}-{s['son']}.html").write_text(page(f"{N}, {s['yil']}-yil {s['son']}-son",sub('../',izoh(s['maqolalar'])+issue(s,'../','h1')),'../'),'utf8')
 g=''.join(f'<a href="son/{s["yil"]}-{s["son"]}.html">{cover(s)}<span>{s["yil"]}-yil, {s["son"]}-son<br><span class="note">{len(s["maqolalar"])} ta {"namuna " if namuna(s["maqolalar"]) else ""}maqola</span></span></a>' for s in reversed(S))
@@ -143,27 +145,46 @@ for k,t in INFO:
     x=T[k].replace('@N',N).replace('@I',e(J['issn']) or 'Hali olinmagan')
     (O/'malumot'/f'{k}.html').write_text(page(f'{t}, {N}',sub('../',f'<div class="info"><h1>{t}</h1>{x}</div>'),'../'),'utf8')
 
-# Inglizcha bosh sahifa
-(O/'en').mkdir()
-EN='Problems of Turkic Philology'
-etop='<div class="top"><a class="logo" href="index.html">'+LOGO('../')+EN+'</a><nav aria-label="Sections">'+''.join(f'<a href="{u}">{t}</a>' for u,t in [('#issue','Current issue'),('#authors','For authors'),('#review','Peer review'),('#board','Editorial board'),('#contact','Contact')])+'<a class="til" lang="uz" href="../index.html">O‘zbekcha</a></nav></div>'
+# Inglizcha va ruscha bosh sahifalar
 import re as _re
 icons=_re.findall(r'<svg viewBox="0 0 64 64".*?</svg>',yon)
-eyon=''.join(f'<div>{i}<h3>{a}</h3><p>{b}</p></div>' for i,(a,b) in zip(icons,[('Linguistics','Lexicology, phraseology, grammar, onomastics, dialectology and comparative study of the Turkic languages.'),('Literary studies','Classical and modern literature, folklore, poetics, textual analysis and literary translation.'),('Language teaching','Teaching the mother tongue and literature, university language teaching, learner’s dictionaries and textbooks.')]))
-etil=''.join(f'<li><img src="../rasm/til/{k}.svg" width="32" height="24" alt="">{n}</li>' for k,n in [('uz','Uzbek'),('qq','Karakalpak'),('kz','Kazakh'),('kg','Kyrgyz'),('tm','Turkmen'),('tr','Turkish'),('az','Azerbaijani')])
-espec=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in [('File','Word, Times New Roman, 14 pt, 1.5 line spacing'),('Length','5–12 pages'),('Structure','Introduction, methods, results, discussion, conclusion (IMRaD)'),('Abstract','150–200 words with 5–8 keywords, in Uzbek and English'),('Author','Full name, affiliation, email and, if available, ORCID iD'),('References','Every source cited in the text must appear in the reference list')])
-roles=['Editor-in-chief','Executive secretary','Uzbek linguistics','Karakalpak linguistics','Literary studies','Language teaching']
-assert len(roles)==len(J['tahririyat'])
-eboard=''.join(f'<div><dt>{a}</dt><dd>{e(b[1]) or "To be confirmed"}</dd></div>' for a,b in zip(roles,J['tahririyat']))
-econ=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in [('Email',f'<a href="mailto:{e(J["email"])}">{e(J["email"])}</a>'),('Telegram',f'<a href="https://t.me/{e(tg)}">@{e(tg)}</a>'),('ISSN',e(J['issn']) or 'Not yet assigned')])
-ecov=cover(cur,'../').replace(f'{cur["yil"]}-yil {cur["son"]}-son muqovasi',f'Cover of issue {cur["son"]}, {cur["yil"]}')
-edesc='Problems of Turkic Philology (Turkiy filologiya masalalari), an open access online journal from Nukus, Uzbekistan: scope, author guidelines, peer review, editorial board and contact details.'
-ebody=f'''<header class="hero teal"><div class="in">{etop}<div class="lead"><h1>{EN}</h1><p>An open access online journal on Uzbek, Karakalpak and other Turkic languages, literature and language teaching.</p><a class="btn" href="{SEND if tg else '#contact'}">Submit an article</a><p class="sun">No fee for authors in the first issue.</p></div></div>{SCENE.replace('rasm/','../rasm/').replace('Moviy gumbazli me’moriy obida, qadimgi qo‘lyozma, bitiktosh va elektron jurnal sahifasi','A blue-domed monument, an old manuscript, an inscribed stone and an online journal page')}</header><div class="naqsh"></div>
-<section class="tillar" aria-label="Languages the journal studies"><div class="in"><span>Turkic languages</span><ul>{etil}</ul></div></section>
-<main><section class="band" id="issue"><div class="in"><div class="issue">{ecov}<div class="info"><h2 style="margin:0;font-size:clamp(28px,3.6vw,40px)">Issue {cur['son']}, {cur['yil']}</h2><p>The first issue is in preparation. Each published article will have its own page with an English abstract, keywords, a DOI and a free PDF.</p><p>The journal’s Uzbek title is <i lang="uz">{N}</i>.</p></div></div></div></section>
-<section class="band sand"><div class="in"><h2>What we publish</h2><div class="three">{eyon}</div></div></section>
-<section class="band" id="authors"><div class="in two"><div><h2>Author guidelines</h2><dl class="spec">{espec}</dl></div><div><h2>What authors confirm</h2><ul><li>The article is their own work and is not under review elsewhere.</li><li>All co-authors agree to its publication.</li><li>Any use of artificial intelligence is stated in the article.</li><li>The article will be open access, and copyright stays with the author.</li></ul></div></div></section>
-<section class="band teal" id="review"><div class="in"><h2>How an article is reviewed</h2><ol class="steps"><li><b>Submission</b>The editors check the topic and the guidelines.</li><li><b>Similarity check</b>The text is run through plagiarism detection software.</li><li><b>Peer review</b>A specialist who does not see the author’s name reports within 7–10 days.</li><li><b>Publication</b>The accepted article goes online here and on Zenodo, and receives a DOI.</li></ol></div></section>
-<section class="band" id="board"><div class="in"><div class="head"><h2>Editorial board</h2></div><dl class="board">{eboard}</dl></div></section></main>
-<div class="naqsh"></div><footer class="band teal" id="contact"><div class="in"><div class="head"><h2>Contact</h2></div><dl class="board">{econ}</dl><p style="margin-top:28px">Nukus, Republic of Karakalpakstan, Uzbekistan</p></div></footer>'''
-(O/'en'/'index.html').write_text(page(EN,ebody,'../',extra=f'<meta name="description" content="{edesc}">\n<link rel="alternate" hreflang="uz" href="{J["manzil"]}">\n',cls=' class="bosh"',lang='en'),'utf8')
+X={'en':dict(t='Problems of Turkic Philology',nav=['Current issue','For authors','Peer review','Editorial board','Contact'],
+ lead='An open access online journal on Uzbek, Karakalpak and other Turkic languages, literature and language teaching.',btn='Submit an article',free='No fee for authors in the first issue.',
+ alt='A blue-domed monument, an old manuscript, an inscribed stone and an online journal page',tl='Turkic languages',til=['Uzbek','Karakalpak','Kazakh','Kyrgyz','Turkmen','Turkish','Azerbaijani'],
+ iss=f"Issue {cur['son']}, {cur['yil']}",cov=f"Cover of issue {cur['son']}, {cur['yil']}",prep='The first issue is in preparation. Each published article will have its own page with an English abstract, keywords, a DOI and a free PDF.',uz='The journal’s Uzbek title is',
+ pub='What we publish',yon=[('Linguistics','Lexicology, phraseology, grammar, onomastics, dialectology and comparative study of the Turkic languages.'),('Literary studies','Classical and modern literature, folklore, poetics, textual analysis and literary translation.'),('Language teaching','Teaching the mother tongue and literature, university language teaching, learner’s dictionaries and textbooks.')],
+ gl='Author guidelines',spec=[('File','Word, Times New Roman, 14 pt, 1.5 line spacing'),('Length','5–12 pages'),('Structure','Introduction, methods, results, discussion, conclusion (IMRaD)'),('Abstract','150–200 words with 5–8 keywords, in Uzbek and English'),('Author','Full name, affiliation, email and, if available, ORCID iD'),('References','Every source cited in the text must appear in the reference list')],
+ conf='What authors confirm',cl=['The article is their own work and is not under review elsewhere.','All co-authors agree to its publication.','Any use of artificial intelligence is stated in the article.','The article will be open access, and copyright stays with the author.'],
+ rev='How an article is reviewed',st=[('Submission','The editors check the topic and the guidelines.'),('Similarity check','The text is run through plagiarism detection software.'),('Peer review','A specialist who does not see the author’s name reports within 7–10 days.'),('Publication','The accepted article goes online here and on Zenodo, and receives a DOI.')],
+ bd='Editorial board',roles=['Editor-in-chief','Executive secretary','Uzbek linguistics','Karakalpak linguistics','Literary studies','Language teaching'],tbc='To be confirmed',
+ ct='Contact',cd=['Email','Telegram','ISSN','Not yet assigned'],adr='Nukus, Republic of Karakalpakstan, Uzbekistan',
+ desc='Problems of Turkic Philology (Turkiy filologiya masalalari), an open access online journal from Nukus, Uzbekistan: scope, author guidelines, peer review, editorial board and contact details.'),
+'ru':dict(t='Вопросы тюркской филологии',nav=['Выпуск','Авторам','Рецензия','Редколлегия','Контакты'],
+ lead='Научный электронный журнал открытого доступа об узбекском, каракалпакском и других тюркских языках, литературе и методике преподавания языков.',btn='Отправить статью',free='Публикация в первом выпуске бесплатна для авторов.',
+ alt='Памятник с голубым куполом, старинная рукопись, камень с надписью и страница электронного журнала',tl='Тюркские языки',til=['Узбекский','Каракалпакский','Казахский','Киргизский','Туркменский','Турецкий','Азербайджанский'],
+ iss=f"{cur['yil']} год, выпуск {cur['son']}",cov=f"Обложка выпуска {cur['son']} за {cur['yil']} год",prep='Первый выпуск готовится к публикации. У каждой опубликованной статьи будет своя страница с аннотацией, ключевыми словами, DOI и бесплатным PDF.',uz='Название журнала на узбекском языке:',
+ pub='Какие статьи мы принимаем',yon=[('Языкознание','Лексикология, фразеология, грамматика, ономастика, диалектология и сопоставительное изучение тюркских языков.'),('Литературоведение','Классическая и современная литература, фольклор, поэтика, анализ художественного текста и художественный перевод.'),('Методика преподавания языков','Уроки родного языка и литературы, преподавание языков в вузе, учебные словари и учебники.')],
+ gl='Требования к статье',spec=[('Файл','Word, Times New Roman, 14 pt, интервал 1,5'),('Объём','5–12 страниц'),('Структура','Введение, методы, результаты, обсуждение, заключение (IMRAD)'),('Аннотация','150–200 слов и 5–8 ключевых слов на узбекском и английском языках'),('Автор','Полное имя, место работы или учёбы, электронная почта, при наличии ORCID'),('Литература','Каждый источник, цитируемый в тексте, должен быть в списке литературы')],
+ conf='Что подтверждает автор',cl=['Статья является его собственной работой и не подана в другой журнал.','Все соавторы согласны на публикацию.','Если использовался искусственный интеллект, в статье указано, где именно.','Статья выходит в открытом доступе, авторские права остаются у автора.'],
+ rev='Какой путь проходит статья',st=[('Приём','Редакция проверяет тему и соответствие требованиям.'),('Проверка','Текст проверяется в системе антиплагиата.'),('Рецензия','Специалист, не видящий имени автора, даёт заключение за 7–10 дней.'),('Публикация','Принятая статья размещается на сайте и в Zenodo и получает DOI.')],
+ bd='Редколлегия',roles=['Главный редактор','Ответственный секретарь','Узбекское языкознание','Каракалпакское языкознание','Литературоведение','Методика преподавания языков'],tbc='Утверждается',
+ ct='Контакты',cd=['Электронная почта','Telegram','ISSN','Ещё не присвоен'],adr='Нукус, Республика Каракалпакстан, Узбекистан',
+ desc='«Вопросы тюркской филологии» (Turkiy filologiya masalalari), научный электронный журнал открытого доступа, Нукус, Узбекистан: тематика, требования к статьям, рецензирование, редколлегия и контакты.')}
+ID=['issue','authors','review','board','contact']
+def chet(k,d):
+    (O/k).mkdir()
+    dl=lambda z:''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in z)
+    tp=f'<div class="top"><a class="logo" href="index.html">{LOGO("../")}{d["t"]}</a><nav aria-label="{d["t"]}">'+''.join(f'<a href="#{i}">{t}</a>' for i,t in zip(ID,d['nav']))+tillar(k,'../')+'</nav></div>'
+    assert len(d['roles'])==len(J['tahririyat'])
+    sc=SCENE.replace('rasm/','../rasm/'); sc=_re.sub(r'alt="[^"]*"',f'alt="{d["alt"]}"',sc)
+    cv=_re.sub(r'alt="[^"]*"',f'alt="{d["cov"]}"',cover(cur,'../'))
+    b=f'''<header class="hero teal"><div class="in">{tp}<div class="lead"><h1>{d['t']}</h1><p>{d['lead']}</p><a class="btn" href="{SEND if tg else '#contact'}">{d['btn']}</a><p class="sun">{d['free']}</p></div></div>{sc}</header><div class="naqsh"></div>
+<section class="tillar" aria-label="{d['tl']}"><div class="in"><span>{d['tl']}</span><ul>{''.join(f'<li><img src="../rasm/til/{f}.svg" width="32" height="24" alt="">{n}</li>' for f,n in zip(['uz','qq','kz','kg','tm','tr','az'],d['til']))}</ul></div></section>
+<main><section class="band" id="issue"><div class="in"><div class="issue">{cv}<div class="info"><h2 style="margin:0;font-size:clamp(28px,3.6vw,40px)">{d['iss']}</h2><p>{d['prep']}</p><p>{d['uz']} <i lang="uz">{N}</i>.</p></div></div></div></section>
+<section class="band sand"><div class="in"><h2>{d['pub']}</h2><div class="three">{''.join(f'<div>{i}<h3>{a}</h3><p>{c}</p></div>' for i,(a,c) in zip(icons,d['yon']))}</div></div></section>
+<section class="band" id="authors"><div class="in two"><div><h2>{d['gl']}</h2><dl class="spec">{dl(d['spec'])}</dl></div><div><h2>{d['conf']}</h2><ul>{''.join(f'<li>{x}</li>' for x in d['cl'])}</ul></div></div></section>
+<section class="band teal" id="review"><div class="in"><h2>{d['rev']}</h2><ol class="steps">{''.join(f'<li><b>{a}</b>{c}</li>' for a,c in d['st'])}</ol></div></section>
+<section class="band" id="board"><div class="in"><div class="head"><h2>{d['bd']}</h2></div><dl class="board">{dl([(a,e(x[1]) or d['tbc']) for a,x in zip(d['roles'],J['tahririyat'])])}</dl></div></section></main>
+<div class="naqsh"></div><footer class="band teal" id="contact"><div class="in"><div class="head"><h2>{d['ct']}</h2></div><dl class="board">{dl([(d['cd'][0],f'<a href="mailto:{e(J["email"])}">{e(J["email"])}</a>'),(d['cd'][1],f'<a href="https://t.me/{e(tg)}">@{e(tg)}</a>'),(d['cd'][2],e(J['issn']) or d['cd'][3])])}</dl><p style="margin-top:28px">{d['adr']}</p></div></footer>'''
+    (O/k/'index.html').write_text(page(d['t'],b,'../',extra=f'<meta name="description" content="{d["desc"]}">\n{ALT}',cls=' class="bosh"',lang=k),'utf8')
+for k,d in X.items(): chet(k,d)
