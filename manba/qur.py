@@ -4,6 +4,7 @@ from html import escape as e
 from pathlib import Path
 R=Path(__file__).parent; J=json.loads((R/'jurnal.json').read_text('utf8')); O=R/'sayt'
 shutil.rmtree(O,ignore_errors=True); (O/'maqola').mkdir(parents=True); (O/'son').mkdir(); (O/'malumot').mkdir()
+shutil.copytree(R/'rasm',O/'rasm')
 if (R/'pdf').is_dir(): shutil.copytree(R/'pdf',O/'pdf')
 N=e(J['nom']); S=J['sonlar']; cur=S[-1]
 allm=[(s,m) for s in S for m in s['maqolalar']]
@@ -27,10 +28,10 @@ p{margin:0;max-width:66ch}a{color:var(--link)}:focus-visible{outline:3px solid v
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding:14px 0}
 .logo{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font:700 19px/1.1 "Source Serif 4",Georgia,serif}.logo svg{width:30px;height:40px;flex:none}
 nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 transparent}nav a:hover{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:7px}
-.hero{position:relative;overflow:clip;padding:0 max(5vw,16px);background:linear-gradient(#003f47,#00646d 55%,#2f9a9b)}
-.hero .in{position:relative;z-index:1;min-height:clamp(560px,39vw,780px);display:flex;flex-direction:column}
-.scene{position:absolute;right:0;bottom:0;width:max(100%,1180px);height:auto;display:block}
-.lead{margin:clamp(24px,5vw,76px) 0 200px;width:46%;display:grid;gap:22px;justify-items:start}.lead p{font-size:20px;line-height:1.5}
+.hero{position:relative;overflow:clip;padding:0 max(5vw,16px);background:#0e4146}
+.hero .in{position:relative;z-index:1;min-height:clamp(560px,54vw,840px);display:flex;flex-direction:column}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;display:block}
+.lead{margin:auto 0;padding:24px 0 72px;width:47%;display:grid;gap:22px;justify-items:start}.lead p{font-size:20px;line-height:1.5}
 .sun{color:var(--sun);font-weight:600}
 .issue{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px 56px;align-items:start}
 .cover{display:block;width:100%;max-width:260px;height:auto;border-radius:2px 5px 5px 2px;box-shadow:0 2px 3px #0b222433,0 18px 36px #0b222447}
@@ -50,7 +51,8 @@ ul,ol{margin:0;padding-left:20px}li{margin:9px 0;max-width:64ch}li::marker{color
 .info{display:grid;gap:18px;max-width:760px}.info h2{font-size:27px;margin-top:16px}
 .paper{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:44px 72px;align-items:start}.paper>div{display:grid;gap:22px}.paper h1{font-size:clamp(30px,4vw,46px)}.paper h2{font-size:27px;margin-top:10px}.paper aside{display:grid;gap:20px}.box{background:var(--sand);padding:22px 24px;border-radius:3px}
 @media(max-width:860px){.issue{grid-template-columns:190px minmax(0,1fr);gap:28px 32px}.three{gap:28px}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 0}.steps li:nth-child(2)::before{display:none}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.paper,.two{grid-template-columns:minmax(0,1fr)}.paper aside{grid-template-columns:190px minmax(0,1fr);align-items:start}}
-@media(max-width:640px){.hero .in{min-height:0}.lead{width:auto;margin:22px 0 370px}.scene{width:1000px;right:auto;left:calc(50% - 750px)}.issue,.three{grid-template-columns:minmax(0,1fr)}.issue .cover{max-width:200px}nav{gap:0 18px}.spec div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero{background:#0f484c}.hero .in{min-height:0}.lead{width:auto;max-width:620px;padding:28px 0 12px}.scene{position:static;width:calc(100% + 2*max(5vw,16px));max-width:none;height:auto;margin:0 calc(-1*max(5vw,16px));-webkit-mask:linear-gradient(#0000,#000 14%);mask:linear-gradient(#0000,#000 14%)}}
+@media(max-width:640px){.issue,.three{grid-template-columns:minmax(0,1fr)}.issue .cover{max-width:200px}nav{gap:0 18px}.spec div{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.steps,.board,.paper aside{grid-template-columns:minmax(0,1fr)}.steps li::before{display:none}.art{grid-template-columns:minmax(0,1fr)}.art .b{text-align:left}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 '''.replace('NAQSH1',naqsh('#f3e2c7'))
@@ -73,18 +75,7 @@ def sub(up,body): return f'<header class="teal" style="padding:0 max(5vw,16px)">
 def runes(xt,xb,y,step,size,fill):
     t=''.join(f'<text x="{x}" y="{y+i*step}">{unicodedata.lookup("OLD TURKIC LETTER ORKHON "+n)}</text>' for x,ns in [(xt,['AET','OE','AER','AEK']),(xb,['AEB','I','AET','AEG'])] for i,n in enumerate(ns))
     return f'<g font-family="Noto Sans Old Turkic" font-size="{size}" text-anchor="middle" fill="{fill}">{t}</g>'
-grass=''.join(f'M{x} 620q{(x*7)%13-6} -{14+(x*5)%17} {(x*3)%19-9} -{24+(x*11)%23}' for x in range(6,1600,17))
-SCENE=f'''<svg class="scene" viewBox="0 0 1600 620" role="img" aria-label="Dashtdagi qadimgi turkiy bitiktosh, orqada quyosh va tog‘lar"><defs><linearGradient id="st" x1="0" x2="1"><stop stop-color="#fbe8c6"/><stop offset="1" stop-color="#d8b684"/></linearGradient><linearGradient id="mt" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#1f7f84"/><stop offset="1" stop-color="#4bb0ab"/></linearGradient><clipPath id="cp"><path d="M1096 556L1112 168Q1118 84 1214 80T1318 168L1332 556Z"/></clipPath></defs>
-<circle cx="1370" cy="236" r="122" fill="#f3b84c"/><circle cx="1370" cy="236" r="96" fill="#fbd078"/>
-<path d="M0 520L150 446L250 484L420 398L560 470L700 424L850 486L1010 380L1120 452L1290 352L1440 446L1600 372V620H0Z" fill="url(#mt)"/>
-<path d="M0 540Q200 486 420 520T880 516T1300 500T1600 516V620H0Z" fill="#127077"/><path d="M0 578Q260 528 560 562T1120 548T1600 562V620H0Z" fill="#00454d"/>
-<path d="M1318 560L1600 600V620H1200Z" fill="#00353c"/>
-<path d="M1318 168Q1346 180 1350 214L1368 556H1328Z" fill="#a17747"/><path d="M1096 556L1112 168Q1118 84 1214 80T1318 168L1332 556Z" fill="url(#st)"/>
-<g clip-path="url(#cp)"><path d="M1290 80H1340V560H1306Z" fill="#c79f68" opacity=".55"/></g>
-<path d="M1112 168Q1118 84 1214 80T1318 168" fill="none" stroke="#fff6e2" stroke-width="6"/>
-<g fill="none" stroke="#a17747" stroke-width="5" stroke-linecap="round"><path d="M1214 170V146C1214 116 1176 116 1176 142c0 18 24 18 24 2M1214 146C1214 116 1252 116 1252 142c0 18-24 18-24 2"/></g>
-<path d="M1134 188H1296M1214 206V524" stroke="#a17747" stroke-width="2.5"/><g transform="translate(2 3)">{runes(1256,1174,262,80,66,'#fff6e2')}</g>{runes(1256,1174,262,80,66,'#6d3b22')}
-<path d="M1062 552H1386L1404 612H1044Z" fill="#b98f58"/><path d="M1062 552H1386L1389 562H1059Z" fill="#fbe8c6"/><path d="{grass}" fill="none" stroke="#0b6a6d" stroke-width="3" stroke-linecap="round"/></svg>'''
+SCENE='<picture><source media="(max-width:900px)" srcset="rasm/fon-telefon.webp"><img class="scene" src="rasm/fon.webp" width="2000" height="1125" alt="Moviy gumbazli me’moriy obida, qadimgi qo‘lyozma, bitiktosh va elektron jurnal sahifasi"></picture>'
 def cover(s):
     w=J['nom'].split(); k=(len(w)+1)//2; l=[' '.join(w[:k]),' '.join(w[k:])]
     horns=''.join(f'<path transform="translate({x} 4)" d="M14 14V8C14 1 6 1 6 7c0 3 4 3 4 0M14 8C14 1 22 1 22 7c0 3-4 3-4 0"/>' for x in range(3,220,28))
@@ -100,8 +91,8 @@ yon=''.join(f'<div>{ic(d)}<h3>{a}</h3><p>{b}</p></div>' for a,b,d in [
  ('Til o‘qitish metodikasi','Ona tili va adabiyot darslari, oliy ta’limda til o‘qitish, o‘quv lug‘atlari va darsliklar.','<path d="M15 28L32 20L49 28L32 36ZM22 32V41Q32 48 42 41V32M49 28V39"/>')])
 spec=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in [('Fayl','Word, Times New Roman, 14 pt, oraliq 1,5'),('Hajmi','5–12 bet'),('Tuzilishi','Kirish, metodlar, natijalar, muhokama, xulosa (IMRAD)'),('Annotatsiya','150–200 so‘z, 5–8 ta kalit so‘z, o‘zbek va ingliz tillarida'),('Muallif','To‘liq ismi, ish yoki o‘qish joyi, elektron pochtasi, bo‘lsa ORCID raqami'),('Adabiyotlar','Matndagi har bir iqtibosning manbasi ro‘yxatda bo‘lishi shart')])
 board=''.join(f'<div><dt>{e(a)}</dt><dd>{e(b) or "Tasdiqlanmoqda"}</dd></div>' for a,b in J['tahririyat'])
-desc=f'{N} jurnalining sayti: yangi son maqolalari, yo‘nalishlar, mualliflar uchun talablar, taqriz tartibi, tahririyat va aloqa. Feruza rangli, dashtdagi bitiktosh manzarasi tushirilgan ilmiy jurnal sahifasi.'
-index=f'''<header class="hero teal">{SCENE}<div class="in">{top(home=True)}<div class="lead"><h1>{N}</h1><p>O‘zbek, qoraqalpoq va boshqa turkiy tillar, adabiyot hamda til o‘qitish metodikasi bo‘yicha ilmiy-elektron jurnal.</p><a class="btn" href="{SEND}">Maqola yuborish</a><p class="sun">Birinchi son mualliflar uchun bepul.</p></div></div></header><div class="naqsh"></div>
+desc=f'{N} jurnalining sayti: yangi son maqolalari, yo‘nalishlar, mualliflar uchun talablar, taqriz tartibi, tahririyat va aloqa. To‘q feruza rangli, gumbaz, qo‘lyozma va bitiktosh rasmi tushirilgan ilmiy jurnal sahifasi.'
+index=f'''<header class="hero teal"><div class="in">{top(home=True)}<div class="lead"><h1>{N}</h1><p>O‘zbek, qoraqalpoq va boshqa turkiy tillar, adabiyot hamda til o‘qitish metodikasi bo‘yicha ilmiy-elektron jurnal.</p><a class="btn" href="{SEND}">Maqola yuborish</a><p class="sun">Birinchi son mualliflar uchun bepul.</p></div></div>{SCENE}</header><div class="naqsh"></div>
 <main><section class="band" id="son"><div class="in">{NOTE if namuna(cur['maqolalar']) else ''}{issue(cur)}</div></section>
 <section class="band sand"><div class="in"><h2>Qaysi mavzularni qabul qilamiz</h2><div class="three">{yon}</div></div></section>
 <section class="band" id="talablar"><div class="in two"><div><h2>Maqolaga talablar</h2><dl class="spec">{spec}</dl></div><div><h2>Muallif nimani tasdiqlaydi</h2><ul><li>Maqola uning o‘z ishi va boshqa jurnalga yuborilmagan.</li><li>Hammualliflarning barchasi nashrga rozi.</li><li>Sun’iy intellektdan foydalangan bo‘lsa, qayerda ishlatganini yozadi.</li><li>Maqola ochiq kirishda chiqadi, mualliflik huquqi muallifda qoladi.</li></ul></div></div></section>
