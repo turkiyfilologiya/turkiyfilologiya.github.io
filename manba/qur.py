@@ -28,7 +28,7 @@ p{margin:0;max-width:66ch}a{color:var(--link)}:focus-visible{outline:3px solid v
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:var(--red);color:#fff!important;text-decoration:none;font-weight:600;border-radius:3px;transition:background .2s}.btn:hover{background:#8f1722}
 .note{color:var(--soft);font-size:15px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding:14px 0}
-.logo{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font:700 19px/1.1 "Source Serif 4",Georgia,serif}.logo svg{width:30px;height:40px;flex:none}
+.logo{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font:700 19px/1.1 "Source Serif 4",Georgia,serif}.logo img{width:52px;height:52px;flex:none}
 nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 transparent}nav a:hover{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:7px}
 .hero{position:relative;overflow:clip;padding:0 max(5vw,16px);background:#0e4146}
 .hero .in{position:relative;z-index:1;min-height:clamp(560px,54vw,840px);display:flex;flex-direction:column}
@@ -65,12 +65,12 @@ import hashlib
 VER=hashlib.md5(CSS.encode()).hexdigest()[:8]
 F='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;600&family=Noto+Sans+Old+Turkic&display=swap">'
 def page(title,body,up='',extra='',cls=''):
-    return f'<!DOCTYPE html>\n<html lang="uz">\n<head>\n<meta charset="utf-8">\n<title>{title}</title>\n{extra}<meta name="viewport" content="width=device-width,initial-scale=1">\n{F}\n<link rel="stylesheet" href="{up}sayt.css?v={VER}">\n</head>\n<body{cls}>\n{body}\n</body>\n</html>\n'
-LOGO='<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M4 34L6 10Q7 2 15 2T24 10L26 34Z" fill="#f3e2c7"/><path d="M1 34H29V38H1Z" fill="#f3b84c"/><path d="M15 29V17C15 9 8 9 8 15c0 4 5 4 5 0M15 17C15 9 22 9 22 15c0 4-5 4-5 0" fill="none" stroke="#b3202c" stroke-width="2" stroke-linecap="round"/></svg>'
+    return f'<!DOCTYPE html>\n<html lang="uz">\n<head>\n<meta charset="utf-8">\n<title>{title}</title>\n{extra}<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="icon" type="image/png" href="{up}rasm/belgi-64.png">\n{F}\n<link rel="stylesheet" href="{up}sayt.css?v={VER}">\n</head>\n<body{cls}>\n{body}\n</body>\n</html>\n'
+LOGO=lambda up: f'<img src="{up}rasm/belgi.webp" width="52" height="52" alt="">'
 def top(up='',home=False):
     h='' if home else up+'index.html'
     links=''.join(f'<a href="{u}">{t}</a>' for u,t in [(h+'#son','Yangi son'),(up+'arxiv.html','Arxiv'),(h+'#talablar','Mualliflarga'),(h+'#taqriz','Taqriz'),(h+'#tahririyat','Tahririyat'),(h+'#aloqa','Aloqa')])
-    return f'<div class="top"><a class="logo" href="{up}index.html">{LOGO}{N}</a><nav aria-label="Bo‘limlar">{links}</nav></div>'
+    return f'<div class="top"><a class="logo" href="{up}index.html">{LOGO(up)}{N}</a><nav aria-label="Bo‘limlar">{links}</nav></div>'
 con=''.join(f'<div><dt>{a}</dt><dd>{b or c}</dd></div>' for a,b,c in [('Elektron pochta',J['email'] and f'<a href="mailto:{e(J["email"])}">{e(J["email"])}</a>','Tez orada'),('Telegram',tg and f'<a href="https://t.me/{e(tg)}">@{e(tg)}</a>','Tez orada'),('ISSN',e(J['issn']),'Hali olinmagan')])
 INFO=[('oquvchilarga','O‘quvchilarga'),('mualliflarga','Mualliflarga'),('kutubxonachilarga','Kutubxonachilarga')]
 def foot(up=''): return f'<div class="naqsh"></div><footer class="band teal" id="aloqa"><div class="in"><div class="head"><h2>Aloqa</h2></div><dl class="board">{con}</dl><h3 style="margin:36px 0 6px;font-size:25px">Ma’lumot</h3><nav aria-label="Ma’lumot">{"".join(f'<a href="{up}malumot/{k}.html">{t}</a>' for k,t in INFO)}</nav></div></footer>'
