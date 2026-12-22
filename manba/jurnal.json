@@ -1,10 +1,118 @@
 {
- "nom":"Turkiy filologiya masalalari",
- "manzil":"https://olimjonurazboyev54-cell.github.io/",
- "issn":"", "email":"", "telegram":"",
- "tahririyat":[["Bosh muharrir",""],["Mas’ul kotib",""],["O‘zbek tilshunosligi",""],["Qoraqalpoq tilshunosligi",""],["Adabiyotshunoslik",""],["Til o‘qitish metodikasi",""]],
- "sonlar":[{"yil":2027,"son":1,"holat":"tayyorlanmoqda","maqolalar":[
-  {"id":"namuna-1","namuna":true,"bolim":"Tilshunoslik","sarlavha":"Qardosh tillarda somatik frazeologizmlarning qiyosiy tahlili","mualliflar":["Birinchi Muallif"],"ish_joyi":"Muallifning ish yoki o‘qish joyi","til":"uz","bet":[5,12],"sana":"2027/01/01","annotatsiya":"Bu yerda maqolaning 150–200 so‘zli annotatsiyasi turadi: tadqiqot maqsadi, materiali, metodi va asosiy natijasi qisqa bayon qilinadi.","kalit":["frazeologizm","somatizm","qiyosiy tahlil"],"adabiyotlar":[],"doi":"","pdf":""},
-  {"id":"namuna-2","namuna":true,"bolim":"Adabiyotshunoslik","sarlavha":"She’riy matnda tasviriy vositalarning uslubiy vazifasi","mualliflar":["Ikkinchi Muallif","Uchinchi Muallif"],"ish_joyi":"Mualliflarning ish yoki o‘qish joyi","til":"uz","bet":[13,20],"sana":"2027/01/01","annotatsiya":"Annotatsiya o‘zbek va ingliz tillarida beriladi. O‘quvchi maqolani ochmasdan turib, ishning mazmunini shu yerdan bilib oladi.","kalit":["poetik nutq","tasviriy vosita","uslub"],"adabiyotlar":[],"doi":"","pdf":""},
-  {"id":"namuna-3","namuna":true,"bolim":"Til o‘qitish metodikasi","sarlavha":"Ona tili darslarida maqollar bilan ishlash usullari","mualliflar":["To‘rtinchi Muallif"],"ish_joyi":"Muallifning ish yoki o‘qish joyi","til":"uz","bet":[21,27],"sana":"2027/01/01","annotatsiya":"Har bir maqolaning o‘z sahifasi bo‘ladi: annotatsiya, kalit so‘zlar, iqtibos namunasi, DOI va PDF fayl shu sahifada turadi.","kalit":["maqol","metodika","dars"],"adabiyotlar":[],"doi":"","pdf":""}]}]
+ "nom": "Turkiy filologiya masalalari",
+ "manzil": "https://olimjonurazboyev54-cell.github.io/",
+ "issn": "",
+ "email": "olimjonurazboyev54@gmail.com",
+ "telegram": "",
+ "tahririyat": [
+  [
+   "Bosh muharrir",
+   ""
+  ],
+  [
+   "Mas’ul kotib",
+   ""
+  ],
+  [
+   "O‘zbek tilshunosligi",
+   ""
+  ],
+  [
+   "Qoraqalpoq tilshunosligi",
+   ""
+  ],
+  [
+   "Adabiyotshunoslik",
+   ""
+  ],
+  [
+   "Til o‘qitish metodikasi",
+   ""
+  ]
+ ],
+ "sonlar": [
+  {
+   "yil": 2027,
+   "son": 1,
+   "holat": "tayyorlanmoqda",
+   "maqolalar": [
+    {
+     "id": "namuna-1",
+     "namuna": true,
+     "bolim": "Tilshunoslik",
+     "sarlavha": "Qardosh tillarda somatik frazeologizmlarning qiyosiy tahlili",
+     "mualliflar": [
+      "Birinchi Muallif"
+     ],
+     "ish_joyi": "Muallifning ish yoki o‘qish joyi",
+     "til": "uz",
+     "bet": [
+      5,
+      12
+     ],
+     "sana": "2027/01/01",
+     "annotatsiya": "Bu yerda maqolaning 150–200 so‘zli annotatsiyasi turadi: tadqiqot maqsadi, materiali, metodi va asosiy natijasi qisqa bayon qilinadi.",
+     "kalit": [
+      "frazeologizm",
+      "somatizm",
+      "qiyosiy tahlil"
+     ],
+     "adabiyotlar": [],
+     "doi": "",
+     "pdf": ""
+    },
+    {
+     "id": "namuna-2",
+     "namuna": true,
+     "bolim": "Adabiyotshunoslik",
+     "sarlavha": "She’riy matnda tasviriy vositalarning uslubiy vazifasi",
+     "mualliflar": [
+      "Ikkinchi Muallif",
+      "Uchinchi Muallif"
+     ],
+     "ish_joyi": "Mualliflarning ish yoki o‘qish joyi",
+     "til": "uz",
+     "bet": [
+      13,
+      20
+     ],
+     "sana": "2027/01/01",
+     "annotatsiya": "Annotatsiya o‘zbek va ingliz tillarida beriladi. O‘quvchi maqolani ochmasdan turib, ishning mazmunini shu yerdan bilib oladi.",
+     "kalit": [
+      "poetik nutq",
+      "tasviriy vosita",
+      "uslub"
+     ],
+     "adabiyotlar": [],
+     "doi": "",
+     "pdf": ""
+    },
+    {
+     "id": "namuna-3",
+     "namuna": true,
+     "bolim": "Til o‘qitish metodikasi",
+     "sarlavha": "Ona tili darslarida maqollar bilan ishlash usullari",
+     "mualliflar": [
+      "To‘rtinchi Muallif"
+     ],
+     "ish_joyi": "Muallifning ish yoki o‘qish joyi",
+     "til": "uz",
+     "bet": [
+      21,
+      27
+     ],
+     "sana": "2027/01/01",
+     "annotatsiya": "Har bir maqolaning o‘z sahifasi bo‘ladi: annotatsiya, kalit so‘zlar, iqtibos namunasi, DOI va PDF fayl shu sahifada turadi.",
+     "kalit": [
+      "maqol",
+      "metodika",
+      "dars"
+     ],
+     "adabiyotlar": [],
+     "doi": "",
+     "pdf": ""
+    }
+   ]
+  }
+ ]
 }

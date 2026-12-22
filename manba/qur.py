@@ -46,7 +46,7 @@ ul,ol{margin:0;padding-left:20px}li{margin:9px 0;max-width:64ch}li::marker{color
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;position:relative}.steps li{margin:0;padding:34px 24px 0 0;position:relative}
 .steps li::before{content:"";position:absolute;left:0;right:0;top:8px;height:3px;background:#ffffff59}.steps li:last-child::before{display:none}.steps li::after{content:"";position:absolute;left:0;top:0;width:19px;height:19px;background:var(--sun);transform:rotate(45deg) scale(.8)}
 .steps b{display:block;font:700 25px/1.2 "Source Serif 4",Georgia,serif;margin-bottom:8px}
-.board{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}.board div{padding:18px 0;border-top:1px solid var(--line)}.board dt{font-weight:600}.board dd{margin:0;color:var(--soft)}
+.board{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}.board div{padding:18px 0;border-top:1px solid var(--line)}.board dt{font-weight:600}.board dd{overflow-wrap:anywhere;margin:0;color:var(--soft)}
 .teal .board div{border-color:#ffffff4d}.teal .board dd{color:#cfe5e5}
 .info{display:grid;gap:18px;max-width:760px}.info h2{font-size:27px;margin-top:16px}
 .paper{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:44px 72px;align-items:start}.paper>div{display:grid;gap:22px}.paper h1{font-size:clamp(30px,4vw,46px)}.paper h2{font-size:27px;margin-top:10px}.paper aside{display:grid;gap:20px}.box{background:var(--sand);padding:22px 24px;border-radius:3px}
@@ -58,15 +58,17 @@ ul,ol{margin:0;padding-left:20px}li{margin:9px 0;max-width:64ch}li::marker{color
 '''.replace('NAQSH1',naqsh('#f3e2c7'))
 (O/'sayt.css').write_text(CSS,'utf8')
 
+import hashlib
+VER=hashlib.md5(CSS.encode()).hexdigest()[:8]
 F='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;600&family=Noto+Sans+Old+Turkic&display=swap">'
 def page(title,body,up='',extra=''):
-    return f'<!DOCTYPE html>\n<html lang="uz">\n<head>\n<meta charset="utf-8">\n<title>{title}</title>\n{extra}<meta name="viewport" content="width=device-width,initial-scale=1">\n{F}\n<link rel="stylesheet" href="{up}sayt.css">\n</head>\n<body>\n{body}\n</body>\n</html>\n'
+    return f'<!DOCTYPE html>\n<html lang="uz">\n<head>\n<meta charset="utf-8">\n<title>{title}</title>\n{extra}<meta name="viewport" content="width=device-width,initial-scale=1">\n{F}\n<link rel="stylesheet" href="{up}sayt.css?v={VER}">\n</head>\n<body>\n{body}\n</body>\n</html>\n'
 LOGO='<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M4 34L6 10Q7 2 15 2T24 10L26 34Z" fill="#f3e2c7"/><path d="M1 34H29V38H1Z" fill="#f3b84c"/><path d="M15 29V17C15 9 8 9 8 15c0 4 5 4 5 0M15 17C15 9 22 9 22 15c0 4-5 4-5 0" fill="none" stroke="#b3202c" stroke-width="2" stroke-linecap="round"/></svg>'
 def top(up='',home=False):
     h='' if home else up+'index.html'
     links=''.join(f'<a href="{u}">{t}</a>' for u,t in [(h+'#son','Yangi son'),(up+'arxiv.html','Arxiv'),(h+'#talablar','Mualliflarga'),(h+'#taqriz','Taqriz'),(h+'#tahririyat','Tahririyat'),(h+'#aloqa','Aloqa')])
     return f'<div class="top"><a class="logo" href="{up}index.html">{LOGO}{N}</a><nav aria-label="Bo‘limlar">{links}</nav></div>'
-con=''.join(f'<div><dt>{a}</dt><dd>{e(b) or c}</dd></div>' for a,b,c in [('Elektron pochta',J['email'],'Tez orada'),('Telegram',J['telegram'],'Tez orada'),('ISSN',J['issn'],'Hali olinmagan')])
+con=''.join(f'<div><dt>{a}</dt><dd>{b or c}</dd></div>' for a,b,c in [('Elektron pochta',J['email'] and f'<a href="mailto:{e(J["email"])}">{e(J["email"])}</a>','Tez orada'),('Telegram',tg and f'<a href="https://t.me/{e(tg)}">@{e(tg)}</a>','Tez orada'),('ISSN',e(J['issn']),'Hali olinmagan')])
 INFO=[('oquvchilarga','O‘quvchilarga'),('mualliflarga','Mualliflarga'),('kutubxonachilarga','Kutubxonachilarga')]
 def foot(up=''): return f'<div class="naqsh"></div><footer class="band teal" id="aloqa"><div class="in"><div class="head"><h2>Aloqa</h2></div><dl class="board">{con}</dl><h3 style="margin:36px 0 6px;font-size:25px">Ma’lumot</h3><nav aria-label="Ma’lumot">{"".join(f'<a href="{up}malumot/{k}.html">{t}</a>' for k,t in INFO)}</nav></div></footer>'
 def sub(up,body): return f'<header class="teal" style="padding:0 max(5vw,16px)"><div class="in">{top(up)}</div></header><main class="band"><div class="in">{body}</div></main>{foot(up)}'
