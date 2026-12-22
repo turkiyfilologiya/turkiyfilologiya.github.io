@@ -24,7 +24,7 @@ h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-si
 p{margin:0;max-width:66ch}a{color:var(--link)}:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .bosh{background-image:GIRIH1}.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}.sand{background:var(--sand)}
 .teal{background:var(--teal);color:#fff}.teal a{color:#fff}
-.naqsh{height:52px;background:var(--red) NAQSH1 center/72px 36px repeat-x}
+.naqsh{height:72px;background:#08393c url(rasm/naqsh.webp) center/183.33px 72px repeat-x}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:var(--red);color:#fff!important;text-decoration:none;font-weight:600;border-radius:3px;transition:background .2s}.btn:hover{background:#8f1722}
 .tl{display:inline-flex;align-self:center;border:1px solid #ffffff80;border-radius:3px;overflow:hidden}.tl a,.tl b{display:inline-flex;align-items:center;min-height:34px;padding:0 10px;font-size:14px;font-weight:600}.tl b{background:#fff;color:#07545c}
 .note{color:var(--soft);font-size:15px}
