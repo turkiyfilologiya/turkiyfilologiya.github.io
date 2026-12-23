@@ -5,12 +5,15 @@ from pathlib import Path
 R=Path(__file__).parent; A=sys.argv[1:]; J=json.loads((R/(A[0] if A else 'jurnal.json')).read_text('utf8')); O=R/(A[1] if len(A)>1 else 'sayt')
 shutil.rmtree(O,ignore_errors=True); (O/'maqola').mkdir(parents=True); (O/'son').mkdir(); (O/'malumot').mkdir()
 shutil.copytree(R/'rasm',O/'rasm')
-if (R/'pdf').is_dir(): shutil.copytree(R/'pdf',O/'pdf')
+_pdf=[m['pdf'] for s in J['sonlar'] for m in s['maqolalar'] if m.get('pdf')]
+if _pdf:
+    (O/'pdf').mkdir()
+    for x in _pdf: shutil.copy(R/'pdf'/x,O/'pdf'/x)
 N=e(J['nom']); S=J['sonlar']; cur=S[-1]
 allm=[(s,m) for s in S for m in s['maqolalar']]
 namuna=lambda ms: any(m.get('namuna') for m in ms)
 qor=lambda ms: any(m.get('qoralama') for m in ms)
-bet=lambda m: '' if m.get('qoralama') else f"{m['bet'][0]}–{m['bet'][1]}-b."
+bet=lambda m: '' if not m['bet'][0] else f"{m['bet'][0]}–{m['bet'][1]}-b."
 tg=J['telegram'].lstrip('@')
 
 # Qo'chqor shoxi naqshi
@@ -40,6 +43,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 18px}nav a{display:inline-flex;align-items
 .cover{display:block;width:100%;max-width:260px;height:auto;border-radius:2px 5px 5px 2px;box-shadow:0 0 0 1px #e8c98759,0 18px 40px #03181c99}
 .art{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:24px 0;border-top:1px solid var(--line)}.art:last-child{border-bottom:1px solid var(--line)}
 .art .m{display:grid;gap:7px}.art p.note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.art h3 a{color:inherit;text-decoration:none}.art h3 a:hover{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:4px}.art .b{text-align:right}.tag{color:var(--sun);font-weight:600;font-size:15px}
+.pdfb{justify-self:start;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 20px;margin-top:6px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;border-radius:3px;transition:background .2s}.pdfb:hover{background:#8f1722}
 .tillar{background:var(--sand);padding:16px max(5vw,16px)}.tillar .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px}.tillar ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px}.tillar li{display:flex;align-items:center;gap:9px;margin:0;font-weight:600;font-size:16px}.tillar img{width:32px;height:24px;border-radius:3px;box-shadow:0 0 0 1px #0002;display:block}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:26px}
 .years{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:40px 36px}.years a{display:grid;gap:12px;text-decoration:none;font-weight:600}
@@ -89,10 +93,11 @@ def cover(s,up=''):
     w=J['nom'].split(); k=(len(w)+1)//2; l=[' '.join(w[:k]),' '.join(w[k:])]
     horns=''.join(f'<path transform="translate({x} 4)" d="M14 14V8C14 1 6 1 6 7c0 3 4 3 4 0M14 8C14 1 22 1 22 7c0 3-4 3-4 0"/>' for x in range(3,220,28))
     return f'''<svg class="cover" viewBox="0 0 230 325" role="img" aria-label="{s['yil']}-yil {s['son']}-son muqovasi"><rect width="230" height="325" fill="#00545d"/><rect width="230" height="22" fill="#b3202c"/><g fill="none" stroke="#f3e2c7" stroke-width="1.8" stroke-linecap="round">{horns}</g><circle cx="166" cy="182" r="40" fill="#f3b84c"/><path d="M0 262L38 236L74 254L120 226L168 256L230 222V325H0Z" fill="#2f8f91"/><path d="M0 284Q80 262 150 276T230 268V325H0Z" fill="#003a41"/><path d="M158 170Q170 174 171 188L176 292H164Z" fill="#a17747"/><path d="M78 292L84 170Q86 144 122 143Q156 144 158 170L164 292Z" fill="#f0d8ae"/><path d="M64 290H188L194 306H58Z" fill="#b98f58"/>{runes(138,104,186,28,25,'#6d3b22')}<g fill="#fff" font-family="Source Serif 4,Georgia,serif" font-weight="700" font-size="23"><text x="18" y="56">{e(l[0])}</text><text x="18" y="82">{e(l[1])}</text></g><text x="18" y="109" fill="#f3b84c" font-family="Source Sans 3,sans-serif" font-weight="600" font-size="15">{s['yil']}-yil, {s['son']}-son</text><path d="M7 0V325" stroke="#0003" stroke-width="2"/></svg>'''
-def row(m,up=''): return f'''<article class="art"><div class="m"><span class="tag">{e(m['bolim'])}</span><h3><a href="{up}maqola/{m['id']}.html">{e(m['sarlavha'])}</a></h3><span>{e(', '.join(m['mualliflar']))}</span><p class="note">{e(m['annotatsiya'])}</p></div><span class="note b">{bet(m)}</span></article>'''
+def pdft(m,up): return f'<a class="pdfb" href="{up}pdf/{e(m["pdf"])}" target="_blank" rel="noopener" aria-label="PDF: {e(m["sarlavha"])}"><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 1h9l5 5v13H2zM11 1v5h5M9 9v6M6 12.500l3 3 3-3"/></svg>PDF</a>' if m.get('pdf') else ''
+def row(m,up=''): return f'''<article class="art"><div class="m"><span class="tag">{e(m['bolim'])}</span><h3><a href="{up}maqola/{m['id']}.html">{e(m['sarlavha'])}</a></h3><span>{e(', '.join(m['mualliflar']))}</span><p class="note">{e(m['annotatsiya'])}</p>{pdft(m,up)}</div><span class="note b">{bet(m)}</span></article>'''
 def issue(s,up='',h='h2'): return f'''<div class="issue">{cover(s,up)}<div><div class="head"><{h}>{s['yil']}-yil, {s['son']}-son</{h}><span class="note">{e(s.get('holat',''))}</span></div>{''.join(row(m,up) for m in s['maqolalar'])}</div></div>'''
 NOTE='<p class="note" style="margin-bottom:22px">Quyidagi maqolalar ko‘rinish uchun namuna, haqiqiy nashr emas.</p>'
-QNOTE=NOTE.replace('Quyidagi maqolalar ko‘rinish uchun namuna, haqiqiy nashr emas.','Quyidagi maqolalar nashrga tayyorlanmoqda, hali taqrizdan o‘tmagan.')
+QNOTE=NOTE.replace('Quyidagi maqolalar ko‘rinish uchun namuna, haqiqiy nashr emas.','Quyidagi maqolalar nashrga tayyorlanmoqda.')
 assert QNOTE!=NOTE
 izoh=lambda ms: NOTE if namuna(ms) else QNOTE if qor(ms) else ''
 SEND=f'https://t.me/{e(tg)}' if tg else '#aloqa'
@@ -134,7 +139,7 @@ for s,m in allm:
     pdf=f'<a class="btn" style="justify-self:start" href="../pdf/{e(m["pdf"])}">PDF faylni ochish</a>' if m['pdf'] else ''
     refs='<h2>Adabiyotlar</h2><ol>'+''.join(f'<li>{e(r)}</li>' for r in m['adabiyotlar'])+'</ol>' if m['adabiyotlar'] else ''
     cite=f"{', '.join(m['mualliflar'])}. {m['sarlavha']} // {J['nom']}. – {s['yil']}. – № {s['son']}. – B. {m['bet'][0]}–{m['bet'][1]}."
-    b=f'''<div class="paper"><div>{'<p class="note">Namuna maqola, haqiqiy nashr emas.</p>' if m.get('namuna') else '<p class="note">Nashrga tayyorlanmoqda, hali taqrizdan o‘tmagan.</p>' if m.get('qoralama') else ''}<span class="tag">{e(m['bolim'])}</span><h1>{t}</h1><p><b>{e(', '.join(m['mualliflar']))}</b><br><span class="note">{'<br>'.join(map(e,m['ish_joyi'].split(chr(10))))}</span></p>{pdf}<h2>Annotatsiya</h2><p>{e(m['annotatsiya'])}</p><p><b>Kalit so‘zlar:</b> {e(', '.join(m['kalit']))}</p>{f'<h2>Abstract</h2><p>{e(m["abstract"])}</p><p><b>Keywords:</b> {e(", ".join(m["keywords"]))}</p>' if m.get('abstract') else ''}{'' if m.get('qoralama') else f'<div class="box"><b>Iqtibos uchun</b><p>{e(cite)}</p></div>'}{refs}</div><aside><a href="../son/{s['yil']}-{s['son']}.html">{cover(s,'../')}</a><p><b>{s['yil']}-yil, {s['son']}-son</b><br>{'' if m.get('qoralama') else f"{m['bet'][0]}–{m['bet'][1]}-betlar<br>"}<b>DOI:</b> {doi}</p></aside></div>'''
+    b=f'''<div class="paper"><div>{'<p class="note">Namuna maqola, haqiqiy nashr emas.</p>' if m.get('namuna') else '<p class="note">Nashrga tayyorlanmoqda.</p>' if m.get('qoralama') else ''}<span class="tag">{e(m['bolim'])}</span><h1>{t}</h1><p><b>{e(', '.join(m['mualliflar']))}</b><br><span class="note">{'<br>'.join(map(e,m['ish_joyi'].split(chr(10))))}</span></p>{pdf}<h2>Annotatsiya</h2><p>{e(m['annotatsiya'])}</p><p><b>Kalit so‘zlar:</b> {e(', '.join(m['kalit']))}</p>{f'<h2>Abstract</h2><p>{e(m["abstract"])}</p><p><b>Keywords:</b> {e(", ".join(m["keywords"]))}</p>' if m.get('abstract') else ''}{'' if m.get('qoralama') else f'<div class="box"><b>Iqtibos uchun</b><p>{e(cite)}</p></div>'}{refs}</div><aside><a href="../son/{s['yil']}-{s['son']}.html">{cover(s,'../')}</a><p><b>{s['yil']}-yil, {s['son']}-son</b><br>{'' if m.get('qoralama') else f"{m['bet'][0]}–{m['bet'][1]}-betlar<br>"}<b>DOI:</b> {doi}</p></aside></div>'''
     (O/'maqola'/f"{m['id']}.html").write_text(page(t,sub('../',b),'../',meta),'utf8')
 
 T={'oquvchilarga':"""<p>Jurnaldagi barcha maqolalar ochiq. O‘qish va PDF faylni yuklab olish uchun ro‘yxatdan o‘tish ham, to‘lov ham kerak emas.</p>
