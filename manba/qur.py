@@ -34,10 +34,13 @@ p{margin:0;max-width:66ch}a{color:var(--link)}:focus-visible{outline:3px solid v
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding:14px 0}
 .logo{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font:700 19px/1.1 "Source Serif 4",Georgia,serif}.logo img{width:52px;height:52px;flex:none}
 nav{display:flex;flex-wrap:wrap;gap:0 18px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 transparent}nav a:hover{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:7px}
-.hero{position:relative;overflow:clip;padding:0 max(5vw,16px);background:#0e4146}
-.hero .in{position:relative;z-index:1;min-height:clamp(560px,54vw,840px);display:flex;flex-direction:column}
-.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;display:block}
-.lead{margin:auto 0;padding:24px 0 72px;width:47%;display:grid;gap:22px;justify-items:start}.lead p{font-size:20px;line-height:1.5}
+.hero{position:relative;overflow:clip;padding:0 max(5vw,16px);background:#08292e}
+.hero .in{position:relative;z-index:1;min-height:clamp(600px,50vw,760px);display:flex;flex-direction:column}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 62% at 50% 52%,#08292e 35%,#08292e00 100%),linear-gradient(#08292ef2,#08292eb3 11%,#08292e00 30%)}
+.dar{position:absolute;top:0;height:100%;width:36%;object-fit:cover;object-position:left center;-webkit-mask:linear-gradient(90deg,#000 45%,#0000);mask:linear-gradient(90deg,#000 45%,#0000)}.chap{left:0}.ong{right:0;transform:scaleX(-1)}
+.lead{margin:auto;padding:28px 0 60px;display:grid;justify-items:center;text-align:center;gap:20px}.lead p{font-size:20px;line-height:1.5;max-width:46ch}.lead .belgi{width:104px;height:104px}
+.nom{font-family:"Playfair Display","Source Serif 4",Georgia,serif;font-weight:700;text-transform:uppercase;line-height:1.08;margin:0;display:grid;gap:.16em;justify-items:center;max-width:none}.nom b,.nom i{font-style:normal;font-weight:700;background:linear-gradient(#fffaf0 20%,#f0d08a);-webkit-background-clip:text;background-clip:text;color:transparent}.nom b{font-size:clamp(36px,6.2vw,88px);letter-spacing:.01em}.nom i{font-size:clamp(24px,3.5vw,48px);letter-spacing:.16em;margin-right:-.16em}
+.lead .tur{display:flex;align-items:center;gap:18px;color:#f0d08a;font-weight:600;font-size:clamp(15px,1.5vw,19px);letter-spacing:.14em;text-transform:uppercase;max-width:none}.tur::before,.tur::after{content:"";width:clamp(24px,7vw,96px);height:1px;background:#d9b878}
 .sun{color:var(--sun);font-weight:600}
 .issue{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px 56px;align-items:start}
 .cover{display:block;width:100%;max-width:260px;height:auto;border-radius:2px 5px 5px 2px;box-shadow:0 0 0 1px #e8c98759,0 18px 40px #03181c99}
@@ -60,7 +63,7 @@ ul,ol{margin:0;padding-left:20px}li{overflow-wrap:anywhere;margin:9px 0;max-widt
 .paper{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:44px 72px;align-items:start}.paper>div{display:grid;gap:22px}.paper h1{font-size:clamp(30px,4vw,46px)}.paper h2{font-size:27px;margin-top:10px}.paper aside{display:grid;gap:20px}.box{background:var(--sand);padding:22px 24px;border-radius:3px}
 @media(max-width:860px){.issue{grid-template-columns:190px minmax(0,1fr);gap:28px 32px}.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 28px}.three h3{font-size:22px}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 0}.steps li:nth-child(2)::before{display:none}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.paper,.two{grid-template-columns:minmax(0,1fr)}.paper aside{grid-template-columns:190px minmax(0,1fr);align-items:start}}
 @media(min-width:901px) and (max-width:1240px){.logo{font-size:16px;gap:10px}nav{gap:0 12px}nav a{font-size:14.5px}.tl a,.tl b{padding:0 8px;font-size:13px}.top{gap:0 12px;flex-wrap:nowrap}nav{flex-wrap:nowrap}nav a,.logo{white-space:nowrap}}
-@media(max-width:900px){.hero{background:#0f484c}.hero .in{min-height:0}.lead{width:auto;max-width:620px;padding:28px 0 12px}.scene{position:static;width:calc(100% + 2*max(5vw,16px));max-width:none;height:auto;margin:0 calc(-1*max(5vw,16px));-webkit-mask:linear-gradient(#0000,#000 14%);mask:linear-gradient(#0000,#000 14%)}}
+@media(max-width:900px){.hero .in{min-height:0}.lead{padding:34px 0 48px}.dar{width:50%;opacity:.5}.lead p{font-size:18px}.hero::after{background:radial-gradient(ellipse 80% 50% at 50% 56%,#08292ee6 30%,#08292e80 100%)}}
 @media(max-width:640px){.issue,.three{grid-template-columns:minmax(0,1fr)}.issue .cover{max-width:200px}nav{gap:0 18px}.spec div{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.steps,.board,.paper aside{grid-template-columns:minmax(0,1fr)}.steps li::before{display:none}.art{grid-template-columns:minmax(0,1fr)}.art .b{text-align:left}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -69,7 +72,7 @@ ul,ol{margin:0;padding-left:20px}li{overflow-wrap:anywhere;margin:9px 0;max-widt
 
 import hashlib
 VER=hashlib.md5(CSS.encode()).hexdigest()[:8]
-F='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;600&family=Noto+Sans+Old+Turkic&display=swap">'
+F='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;600&family=Noto+Sans+Old+Turkic&display=swap">'
 def page(title,body,up='',extra='',cls='',lang='uz'):
     return f'<!DOCTYPE html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n<title>{title}</title>\n{extra}<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="icon" type="image/png" href="{up}rasm/belgi-64.png">\n{F}\n<link rel="stylesheet" href="{up}sayt.css?v={VER}">\n</head>\n<body{cls}>\n{body}\n</body>\n</html>\n'
 LOGO=lambda up: f'<img src="{up}rasm/belgi.webp" width="52" height="52" alt="">'
@@ -87,7 +90,7 @@ def sub(up,body): return f'<header class="teal" style="padding:0 max(5vw,16px)">
 def runes(xt,xb,y,step,size,fill):
     t=''.join(f'<text x="{x}" y="{y+i*step}">{unicodedata.lookup("OLD TURKIC LETTER ORKHON "+n)}</text>' for x,ns in [(xt,['AET','OE','AER','AEK']),(xb,['AEB','I','AET','AEG'])] for i,n in enumerate(ns))
     return f'<g font-family="Noto Sans Old Turkic" font-size="{size}" text-anchor="middle" fill="{fill}">{t}</g>'
-SCENE='<picture><source media="(max-width:900px)" srcset="rasm/fon-telefon.webp"><img class="scene" src="rasm/fon.webp" width="2000" height="1125" alt="Moviy gumbazli me’moriy obida, qadimgi qo‘lyozma, bitiktosh va elektron jurnal sahifasi"></picture>'
+SCENE='<img class="dar chap" src="rasm/darvoza.webp" width="766" height="1000" alt=""><img class="dar ong" src="rasm/darvoza.webp" width="766" height="1000" alt="">'
 def cover(s,up=''):
     if s.get('muqova'): return f'<img class="cover" src="{up}rasm/{e(s["muqova"])}" width="780" height="1040" alt="{s["yil"]}-yil {s["son"]}-son muqovasi">'
     w=J['nom'].split(); k=(len(w)+1)//2; l=[' '.join(w[:k]),' '.join(w[k:])]
@@ -117,7 +120,7 @@ TIL=''.join(f'<li><img src="rasm/til/{k}.svg" width="32" height="24" alt="">{n}<
 board=''.join(f'<div><dt>{e(a)}</dt><dd>{e(b) or "Tasdiqlanmoqda"}</dd></div>' for a,b in J['tahririyat'])
 ALT=''.join(f'<link rel="alternate" hreflang="{k}" href="{J["manzil"]}{h}">\n' for k,h in [('uz',''),('ru','ru/'),('en','en/')])
 desc=f'{N} jurnalining sayti: yangi son maqolalari, yo‘nalishlar, mualliflar uchun talablar, taqriz tartibi, tahririyat va aloqa. To‘q feruza rangli, gumbaz, qo‘lyozma va bitiktosh rasmi tushirilgan ilmiy jurnal sahifasi.'
-index=f'''<header class="hero teal"><div class="in">{top(home=True)}<div class="lead"><h1>{N}</h1><p>O‘zbek, qoraqalpoq va boshqa turkiy tillar, adabiyot hamda til o‘qitish metodikasi bo‘yicha ilmiy-elektron jurnal.</p><a class="btn" href="{SEND}">Maqola yuborish</a></div></div>{SCENE}</header><div class="naqsh"></div>
+index=f'''<header class="hero teal"><div class="in">{top(home=True)}<div class="lead"><img class="belgi" src="rasm/belgi.webp" width="104" height="104" alt=""><h1 class="nom"><b>Turkiy filologiya</b> <i>masalalari</i></h1><p class="tur">Ilmiy-elektron jurnal</p><p>O‘zbek, qoraqalpoq va boshqa turkiy tillar, adabiyot hamda til o‘qitish metodikasi bo‘yicha tadqiqotlar.</p><a class="btn" href="{SEND}">Maqola yuborish</a></div></div>{SCENE}</header><div class="naqsh"></div>
 <section class="tillar" aria-label="Jurnal o‘rganadigan tillar"><div class="in"><span>Turkiy tillar</span><ul>{TIL}</ul></div></section>
 <main><section class="band" id="son"><div class="in">{izoh(cur['maqolalar'])}{issue(cur)}</div></section>
 <section class="band sand"><div class="in"><h2>Qaysi mavzularni qabul qilamiz</h2><div class="three">{yon}</div></div></section>
@@ -161,7 +164,7 @@ for k,t in INFO:
 import re as _re
 icons=_re.findall(r'<svg viewBox="0 0 64 64".*?</svg>',yon)
 X={'en':dict(t='Problems of Turkic Philology',nav=['Current issue','For authors','Peer review','Editorial board','Contact'],
- lead='An open access online journal on Uzbek, Karakalpak and other Turkic languages, literature and language teaching.',btn='Submit an article',
+ h='<i>Problems of</i> <b>Turkic Philology</b>',tur='Scholarly online journal',lead='Open access research on Uzbek, Karakalpak and other Turkic languages, literature and language teaching.',btn='Submit an article',
  alt='A blue-domed monument, an old manuscript, an inscribed stone and an online journal page',tl='Turkic languages',til=['Uzbek','Karakalpak','Kazakh','Kyrgyz','Turkmen','Turkish','Azerbaijani'],
  iss=f"Issue {cur['son']}, {cur['yil']}",cov=f"Cover of issue {cur['son']}, {cur['yil']}",prep='The first issue is in preparation. Each published article will have its own page with an English abstract, keywords, a DOI and a free PDF.',uz='The journal’s Uzbek title is',
  pub='What we publish',yon=[('Linguistics', 'Phonetics, lexicology, grammar, stylistics and current issues of the modern Turkic languages.'),('Comparative linguistics and translation', 'Turkic languages compared with one another and with other languages, typology, literary and academic translation.'),('Phraseology and paremiology', 'Idioms, proverbs and sayings: their meaning, structure and comparative analysis.'),('Linguoculturology', 'Language and culture: how national values, customs and world view are expressed in language.'),('Language history and dialectology', 'Written monuments, historical grammar, etymology and dialects.'),('Onomastics and lexicography', 'Personal and place names, terminology, dictionary making, electronic dictionaries and corpora.'),('Literary studies', 'Classical and modern literature, literary theory, poetics and textual analysis.'),('Folklore studies', 'Epics, tales, songs and ritual folklore, the oral tradition of the Turkic peoples.'),('Language teaching', 'Teaching the mother tongue and literature, university language teaching, learner’s dictionaries and textbooks.')],
@@ -172,7 +175,7 @@ X={'en':dict(t='Problems of Turkic Philology',nav=['Current issue','For authors'
  ct='Contact',cd=['Email','Telegram','ISSN','Not yet assigned'],adr='Nukus, Republic of Karakalpakstan, Uzbekistan',
  desc='Problems of Turkic Philology (Turkiy filologiya masalalari), an open access online journal from Nukus, Uzbekistan: scope, author guidelines, peer review, editorial board and contact details.'),
 'ru':dict(t='Вопросы тюркской филологии',nav=['Выпуск','Авторам','Рецензия','Редколлегия','Контакты'],
- lead='Научный электронный журнал открытого доступа об узбекском, каракалпакском и других тюркских языках, литературе и методике преподавания языков.',btn='Отправить статью',
+ h='<i>Вопросы</i> <b>тюркской филологии</b>',tur='Научный электронный журнал',lead='Исследования об узбекском, каракалпакском и других тюркских языках, литературе и методике преподавания языков. Открытый доступ.',btn='Отправить статью',
  alt='Памятник с голубым куполом, старинная рукопись, камень с надписью и страница электронного журнала',tl='Тюркские языки',til=['Узбекский','Каракалпакский','Казахский','Киргизский','Туркменский','Турецкий','Азербайджанский'],
  iss=f"{cur['yil']} год, выпуск {cur['son']}",cov=f"Обложка выпуска {cur['son']} за {cur['yil']} год",prep='Первый выпуск готовится к публикации. У каждой опубликованной статьи будет своя страница с аннотацией, ключевыми словами, DOI и бесплатным PDF.',uz='Название журнала на узбекском языке:',
  pub='Какие статьи мы принимаем',yon=[('Языкознание', 'Фонетика, лексикология, грамматика, стилистика и вопросы современных тюркских языков.'),('Сопоставительное языкознание и перевод', 'Сопоставление тюркских языков между собой и с другими языками, типология, художественный и научный перевод.'),('Фразеология и паремиология', 'Устойчивые сочетания, пословицы и поговорки: значение, структура, сопоставительный анализ.'),('Лингвокультурология', 'Язык и культура: национальные ценности, обычаи и мировоззрение в языке.'),('История языка и диалектология', 'Письменные памятники, историческая грамматика, этимология, говоры и диалекты.'),('Ономастика и лексикография', 'Личные имена и топонимы, терминология, составление словарей, электронные словари и корпусы.'),('Литературоведение', 'Классическая и современная литература, теория литературы, поэтика, анализ художественного текста.'),('Фольклористика', 'Эпос, сказки, песни и обрядовый фольклор, устное творчество тюркских народов.'),('Методика преподавания языков', 'Уроки родного языка и литературы, преподавание языков в вузе, учебные словари и учебники.')],
@@ -188,9 +191,9 @@ def chet(k,d):
     dl=lambda z:''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in z)
     tp=f'<div class="top"><a class="logo" href="index.html">{LOGO("../")}{d["t"]}</a><nav aria-label="{d["t"]}">'+''.join(f'<a href="#{i}">{t}</a>' for i,t in zip(ID,d['nav']))+tillar(k,'../')+'</nav></div>'
     assert len(d['roles'])==len(J['tahririyat'])
-    sc=SCENE.replace('rasm/','../rasm/'); sc=_re.sub(r'alt="[^"]*"',f'alt="{d["alt"]}"',sc)
+    sc=SCENE.replace('rasm/','../rasm/');
     cv=_re.sub(r'alt="[^"]*"',f'alt="{d["cov"]}"',cover(cur,'../'))
-    b=f'''<header class="hero teal"><div class="in">{tp}<div class="lead"><h1>{d['t']}</h1><p>{d['lead']}</p><a class="btn" href="{SEND if tg else '#contact'}">{d['btn']}</a></div></div>{sc}</header><div class="naqsh"></div>
+    b=f'''<header class="hero teal"><div class="in">{tp}<div class="lead"><img class="belgi" src="../rasm/belgi.webp" width="104" height="104" alt=""><h1 class="nom">{d['h']}</h1><p class="tur">{d['tur']}</p><p>{d['lead']}</p><a class="btn" href="{SEND if tg else '#contact'}">{d['btn']}</a></div></div>{sc}</header><div class="naqsh"></div>
 <section class="tillar" aria-label="{d['tl']}"><div class="in"><span>{d['tl']}</span><ul>{''.join(f'<li><img src="../rasm/til/{f}.svg" width="32" height="24" alt="">{n}</li>' for f,n in zip(['uz','qq','kz','kg','tm','tr','az'],d['til']))}</ul></div></section>
 <main><section class="band" id="issue"><div class="in"><div class="issue">{cv}<div class="info"><h2 style="margin:0;font-size:clamp(28px,3.6vw,40px)">{d['iss']}</h2><p>{d['prep']}</p><p>{d['uz']} <i lang="uz">{N}</i>.</p></div></div></div></section>
 <section class="band sand"><div class="in"><h2>{d['pub']}</h2><div class="three">{''.join(f'<div>{i}<h3>{a}</h3><p>{c}</p></div>' for i,(a,c) in zip(icons,d['yon']))}</div></div></section>
