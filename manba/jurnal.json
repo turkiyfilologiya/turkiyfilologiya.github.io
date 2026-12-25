@@ -34,9 +34,178 @@
   {
    "yil": 2027,
    "son": 1,
-   "holat": "",
-   "maqolalar": [],
-   "muqova": "muqova-2027-1-v3.webp"
+   "holat": "to‘ldirilmoqda",
+   "maqolalar": [
+    {
+     "id": "somatik-frazeologizmlar",
+     "sarlavha": "Ingliz va o‘zbek tillarida somatik frazeologizmlarning lingvokognitiv va qiyosiy-semantik xususiyatlari",
+     "mualliflar": [
+      "Xudayshukurova Nilufar Polvonnazir qizi"
+     ],
+     "ish_joyi": "Berdaq nomidagi Qoraqalpoq davlat universiteti talabasi",
+     "annotatsiya": "Ushbu tadqiqotda qarindosh bo‘lmagan ikki til — ingliz va o‘zbek tillari frazeologik tizimidagi yetakchi somatik birliklarning semantik strukturasi hamda kognitiv-madaniy o‘ziga xosliklari qiyosiy tahlil qilingan. Tadqiqotning maqsadi inson tana a’zolari nomlari ishtirokidagi turg‘un birikmalarning ma’no ko‘chish mexanizmlarini aniqlash va ularning tillararo ekvivalentlik darajasini belgilashdan iborat. Empirik baza sifatida nufuzli ikki tilli va izohli frazeologik lug‘atlardan jami 160 dan ortiq birlik yig‘ildi, shundan tipologik tahlil uchun 4 ta asosiy somatizm (bosh / head, yurak / heart, qo‘l / hand, ko‘z / eye) doirasidagi 12 ta reprezentativ juftlik chuqur qiyoslandi. Tadqiqot davomida komponent-definitsion, konseptual metafora, qiyosiy-chog‘ishtirma va lingvokulturologik talqin metodlaridan foydalanildi. Natijalar genetik jihatdan farqli bo‘lishiga qaramay, har ikki tilda somatik iboralar insonning psixologik holati, intellektual salohiyati va ijtimoiy faolligini ifodalovchi uchta yirik konseptual sohada tizimlashishini ko‘rsatdi. Tahlil qilingan 12 ta reprezentativ juftlikning 50 foizi to‘liq va qisman ekvivalentlikni namoyon etib, umuminsoniy kognitiv tajriba mushtarakligini tasdiqlaydi. Qolgan 50 foiz analog va noekvivalent birliklar esa har ikki xalqning tarixiy, etnografik hamda milliy-assotsiativ tafakkur tafovutlari bilan izohlanadi.",
+     "kalit": [
+      "somatik birlik",
+      "frazeosemantika",
+      "konseptual metafora",
+      "qiyosiy tilshunoslik",
+      "ekvivalentlik darajasi",
+      "ingliz tili",
+      "o‘zbek tili",
+      "madaniy konnotatsiya"
+     ],
+     "abstract": "This study conducts a comparative analysis of the semantic structure and cognitive-cultural characteristics of somatic phraseological units in two genetically unrelated languages: English and Uzbek. The primary aim of the research is to identify the mechanisms of metaphorical meaning transfer in idioms containing human body part names and to determine their degree of cross-linguistic equivalence. Over 160 somatic units were collected from authoritative English and Uzbek phraseological dictionaries, from which 12 representative pairs within four core somatisms (head / bosh, heart / yurak, hand / qo‘l, eye / ko‘z) were selected for detailed typological comparison. The methodology incorporates componential-definitional analysis, conceptual metaphor theory, comparative-contrastive methods, and linguocultural interpretation. The findings reveal that despite belonging to different language families, somatic idioms in both languages systematically categorize human experience into three major conceptual domains: emotional-psychological states, intellectual-behavioral traits, and social activity. Exactly 50% of the analyzed representative pairs demonstrate full or partial equivalence, confirming universal embodied cognition. The remaining 50%—comprising phraseological analogues and non-equivalent units—reflect distinct historical, ethnographic, and national-associative worldviews.",
+     "keywords": [
+      "somatic unit",
+      "phraseosemantics",
+      "conceptual metaphor",
+      "comparative linguistics",
+      "degree of equivalence",
+      "English language",
+      "Uzbek language",
+      "cultural connotation"
+     ],
+     "adabiyotlar": [
+      "Вакк Ф. О. О соматической фразеологии в современном эстонском литературном языке: автореф. дис. ... канд. филол. наук. – Таллин, 1964. – 24 с.",
+      "Мордкович Э. М. Семантико-тематические группы соматических фразеологизмов // Актуальные проблемы фразеологии. – Новосибирск, 1971. – С. 244–245.",
+      "Lakoff G., Johnson M. Metaphors We Live By. – Chicago: University of Chicago Press, 1980. – 242 p.",
+      "Кунин А. В. Курс фразеологии современного английского языка. – 2-е изд. – М.: Высшая школа, 1996. – 381 с.",
+      "Gläser R. Phraseologie der englischen Sprache. – Leipzig: Verlag Enzyklopädie, 1986. – 201 S.",
+      "Fernando Ch. Idioms and Idiomaticity. – Oxford: Oxford University Press, 1996. – 265 p.",
+      "Раҳматуллаев Ш. Ўзбек тилининг изоҳли фразеологик луғати. – Тошкент: Ўқитувчи, 1978. – 408 б.",
+      "Исаев А. Соматические фразеологизмы узбекского языка: автореф. дис. ... канд. филол. наук. – Ташкент, 1976. – 22 с.",
+      "Усмонова Ш. Р. Ўзбек ва турк тилларида соматик фразеологизмлар: филол. фан. номз. ... дис. – Тошкент, 1998. – 145 б.",
+      "Маҳмудов Н. Тил тилсими тадқиқи. – Тошкент: Mumtoz so‘z, 2017. – 264 б.",
+      "Йўлдошев Б. Ўзбек фразеологияси ва фразеографиясининг шаклланиши ҳамда тараққиёти. – Самарқанд: СамДУ нашри, 2013. – 180 б.",
+      "Rahmatullayev Sh., Mahmudov N., Xolmanova Z., O‘razova I., Rixsiyeva K. O‘zbek tili frazeologik lug‘ati. – Toshkent: G‘afur G‘ulom nomidagi NMIU, 2022. – 640 b.",
+      "Кунин А. В. Англо-русский фразеологический словарь. – 4-е изд. – М.: Русский язык, 1984. – 944 с.",
+      "Siefring J. Oxford Dictionary of Idioms. – 2nd ed. – Oxford: Oxford University Press, 2004. – 340 p.",
+      "Cambridge International Dictionary of Idioms. – Cambridge: Cambridge University Press, 1998. – 587 p."
+     ],
+     "bolim": "Tilshunoslik",
+     "til": "uz",
+     "bet": [
+      4,
+      9
+     ],
+     "sana": "2026/12/25",
+     "doi": "",
+     "pdf": "somatik-frazeologizmlar.pdf"
+    },
+    {
+     "id": "derivatsiya",
+     "sarlavha": "Derivatsiyaning nazariy asoslari, yasalish usullari va o‘zbek tilshunosligidagi taraqqiyoti",
+     "mualliflar": [
+      "Xudayshukurova Nilufar Polvonnazir qizi"
+     ],
+     "ish_joyi": "Berdaq nomidagi Qoraqalpoq davlat universiteti talabasi",
+     "annotatsiya": "Mazkur maqolada zamonaviy tilshunoslikda derivatsiya hodisasining nazariy mohiyati, uning leksikologiya va morfemika bilan uzviy aloqadorligi hamda o‘zbek tilshunosligidagi tadrijiy rivoji tadqiq etilgan. Tadqiqotning maqsadi o‘zbek tilida yangi leksik birliklarning hosil bo‘lish mexanizmlarini tizimlashtirish va derivatsiya usullarining amaliy mahsuldorligini misollar asosida ko‘rsatib berishdan iborat. Metodologik asos sifatida struktur-morfemik, derivatsion-uyali, komponent va semantik tahlil usullaridan foydalanildi. Empirik material sifatida «O‘zbek tilining izohli lug‘ati» hamda badiiy-publitsistik matnlardan jami 40 ta yasama va qo‘shma leksik birlik tanlab olinib, ular derivatsiyaning to‘rtta asosiy usuli — affiksal, kompozitsion, semantik va konversiya usullari bo‘yicha tasniflandi. Natijalar o‘zbek tilining lug‘at tarkibini boyitishda affiksal (morfologik) va kompozitsion (sintaktik) usullar eng faol va mahsuldor mexanizm ekanligini, semantik derivatsiya va konversiya esa tilning ichki tejamkorlik tamoyilini ta’minlashini ko‘rsatdi. Jumladan, yig‘ilgan birliklarning 15 tasi (37,5%) affiksal, 12 tasi (30%) kompozitsion, 7 tasi (17,5%) semantik derivatsiya va 6 tasi (15%) konversiya hissasiga to‘g‘ri kelishi aniqlandi. Maqola xulosalari milliy terminologiyani tartibga solish va so‘z yasalishi lug‘atlarini tuzishda amaliy ahamiyatga ega.",
+     "kalit": [
+      "derivatsiya",
+      "so‘z yasalishi",
+      "yasama so‘z",
+      "derivatsion asos",
+      "affiksatsiya",
+      "kompozitsiya",
+      "semantik derivatsiya",
+      "konversiya",
+      "lug‘at tarkibi"
+     ],
+     "abstract": "This article investigates the theoretical essence of derivation in modern linguistics, its close interconnection with lexicology and morphemics, and its evolutionary development in Uzbek linguistics. The purpose of the study is to systematize the mechanisms of forming new lexical units in the Uzbek language and to demonstrate the practical productivity of word-formation methods based on empirical data. Structural-morphemic, derivational-nest, componential, and semantic analysis methods were employed. As empirical material, 40 derived and compound lexical units were selected from the 'Explanatory Dictionary of the Uzbek Language' and literary-publicistic texts, and classified according to four primary derivational methods: affixation, composition, semantic derivation, and conversion. The results demonstrate that affixal (morphological) and compositional (syntactic) methods are the most active and productive mechanisms for enriching the Uzbek vocabulary, while semantic derivation and conversion ensure the principle of linguistic economy. Specifically, 15 units (37.5%) are affixal, 12 (30%) compositional, 7 (17.5%) semantic, and 6 (15%) conversional. The findings hold practical value for standardizing national terminology and compiling word-formation dictionaries.",
+     "keywords": [
+      "derivation",
+      "word formation",
+      "derived word",
+      "derivational base",
+      "affixation",
+      "composition",
+      "semantic derivation",
+      "conversion",
+      "lexical composition"
+     ],
+     "adabiyotlar": [
+      "G‘ulomov A. O‘zbek tilida so‘z yasalishi. – Toshkent: Fan, 1955. – 142 b.",
+      "Hojiyev A. O‘zbek tili so‘z yasalishi tizimi. – Toshkent: O‘qituvchi, 2007. – 168 b.",
+      "Rahmatullayev Sh. Hozirgi adabiy o‘zbek tili (darslik). – Toshkent: Universitet, 2006. – 464 b.",
+      "Mirtojiyev M. O‘zbek tili semasiologiyasi. – Toshkent: Mumtoz so‘z, 2010. – 288 b.",
+      "Turniyozov N. Q. Hozirgi o‘zbek tilida sintaktik derivatsiya. – Samarqand: SamDCHTI nashri, 2007. – 116 b.",
+      "Кубрякова Е. С. Типы языковых значений. Семантика производного слова. – М.: Наука, 1981. – 200 с.",
+      "Kurilowicz J. Dérivation lexicale et dérivation syntaxique // Bulletin de la Société de Linguistique de Paris. – 1936. – Vol. 37. – P. 79–92.",
+      "Tojiyev Yo. O‘zbek tili morfemikasi. – Toshkent: Universitet, 1992. – 124 b.",
+      "Mahmud Koshg‘ariy. Devonu lug‘otit turk. I–III tomlar. – Toshkent: Fan, 1960–1963.",
+      "Alisher Navoiy. Muhokamat ul-lug‘atayn. – Toshkent: Yangi asr avlodi, 2013. – 112 b."
+     ],
+     "bolim": "Tilshunoslik",
+     "til": "uz",
+     "bet": [
+      10,
+      13
+     ],
+     "sana": "2026/12/25",
+     "doi": "",
+     "pdf": "derivatsiya.pdf"
+    },
+    {
+     "id": "mehmon-konsepti",
+     "sarlavha": "Lingvokulturologiyada milliy mentalitet ifodasi: o‘zbek tilida «mehmon» konseptining semantik-kognitiv tahlili",
+     "mualliflar": [
+      "Xudayshukurova Nilufar Polvonnazir qizi"
+     ],
+     "ish_joyi": "Berdaq nomidagi Qoraqalpoq davlat universiteti talabasi",
+     "annotatsiya": "Maqolada zamonaviy antropotsentrik tilshunoslikning yetakchi yo‘nalishlaridan biri — lingvokulturologiyaning nazariy asoslari yoritilgan hamda o‘zbek milliy madaniyatining tayanch birliklaridan biri bo‘lgan «mehmon» konseptining lisoniy voqelanishi tadqiq etilgan. Tadqiqotning maqsadi o‘zbek xalqining mehmondo‘stlik qadriyatlari, axloqiy mezonlari va dunyoqarashi til birliklarida qay tarzda kodlanishini ochib berishdan iborat. Metodologik asos sifatida lingvokulturologik, konseptual, komponent va paremiologik tahlil usullaridan foydalanildi. Empirik material sifatida o‘zbek xalq maqollari to‘plamlari va frazeologik lug‘atlardan «mehmon» konsepti bilan bog‘liq jami 25 ta maqol, matal va turg‘un ibora yig‘ib olinib, ular 4 ta semantik-kognitiv qatlamga (muqaddaslik va ulug‘lash, rizq-baraka manbai, hurmat-izzat etikasi hamda mezbon mas’uliyati) ajratildi. Natijalar o‘zbek lingvomadaniyatida «mehmon» konsepti oilaviy iyerarxiyadagi eng yuqori maqomga ko‘tarilganini va nafaqat ijtimoiy muloqot, balki diniy-axloqiy va ma’naviy qadriyatlar tizimini o‘zida mujassam etishini ko‘rsatdi. Hurmat-izzat etikasi qatlami 7 ta birlik (28%) bilan yetakchilik qilsa, qolgan uch qatlam 6 tadan (24%) birlikni qamrab oladi. Tadqiqot xulosalari badiiy tarjima amaliyoti va xorijiy tillarni o‘qitishda madaniyatlararo muloqot kompetensiyasini shakllantirish uchun muhim ahamiyatga ega.",
+     "kalit": [
+      "lingvokulturologiya",
+      "antropotsentrik paradigma",
+      "konsept",
+      "«mehmon» konsepti",
+      "paremiologiya",
+      "olamning lisoniy manzarasi",
+      "madaniy kod",
+      "milliy mentalitet"
+     ],
+     "abstract": "This article explores the theoretical foundations of linguoculturology—one of the leading branches of modern anthropocentric linguistics—and examines the linguistic realization of the core cultural concept of 'mehmon' (guest) in the Uzbek language. The aim of the study is to reveal how the hospitality values, moral norms, and worldview of the Uzbek people are encoded in linguistic units. Linguocultural, conceptual, componential, and paremiological analysis methods were applied. As empirical data, 25 proverbs, sayings, and phraseological units related to the concept of 'mehmon' were collected from Uzbek paremiological collections and dictionaries, and categorized into four semantic-cognitive layers: sacralization and glorification, source of abundance and blessing, etiquette of respect, and host responsibility. The results indicate that in Uzbek linguoculture, the concept of 'mehmon' is elevated to the highest status in the social hierarchy, embodying not only interpersonal communication norms but also spiritual and moral values. The etiquette of respect layer leads with 7 units (28%), while each of the other three contains 6 (24%). The findings are significant for literary translation and developing intercultural competence in foreign language teaching.",
+     "keywords": [
+      "linguoculturology",
+      "anthropocentric paradigm",
+      "concept",
+      "concept of 'guest'",
+      "paremiology",
+      "linguistic worldview",
+      "cultural code",
+      "national mentality"
+     ],
+     "adabiyotlar": [
+      "Mahmudov N. Tilning mukammal tadqiqi yo‘llarini izlab... // O‘zbek tili va adabiyoti. – Toshkent, 2012. – № 5. – B. 3–16.",
+      "Xudoyberganova D. Matnning antropotsentrik tadqiqi. – Toshkent: Fan, 2013. – 136 b.",
+      "Usmonova Sh. Lingvokulturologiya (darslik). – Toshkent: Universitet, 2019. – 216 b.",
+      "Safarov Sh. Kognitiv tilshunoslik. – Jizzax: Sangzor, 2006. – 92 b.",
+      "Hakimov M. O‘zbek pragmalingvistikasi asoslari. – Toshkent: Akademnashr, 2013. – 176 b.",
+      "Mahmudov N., Xudoyberganova D. O‘zbek tili o‘xshatishlarining izohli lug‘ati. – Toshkent: Ma’naviyat, 2013. – 320 b.",
+      "O‘zbek xalq maqollari / Tuzuvchilar: T. Mirzayev, A. Musoqulov, B. Sarimsoqov. – Toshkent: Sharq, 2005. – 512 b.",
+      "Ashurova D. U., Galiyeva M. R. Lingvokulturologiya (o‘quv qo‘llanma). – Toshkent: Vneshinvestprom, 2019. – 208 b.",
+      "Mamatov A. Tilga kognitiv yondashuvning mohiyati nimada? // O‘zbek tilshunosligining dolzarb masalalari. – Toshkent, 2011. – B. 212–219.",
+      "Гумбольдт В. фон. Избранные труды по языкознанию. – М.: Прогресс, 1984. – 400 с.",
+      "Уорф Б. Л. Отношение норм поведения и мышления к языку // Новое в лингвистике. Вып. 1. – М.: ИЛ, 1960. – С. 135–168.",
+      "Телия В. Н. Русская фразеология. Семантический, прагматический и лингвокультурологический аспекты. – М.: Языки русской культуры, 1996. – 288 с.",
+      "Маслова В. А. Лингвокультурология: учеб. пособие. – М.: Академия, 2001. – 208 с.",
+      "Воробьев В. В. Лингвокультурология (теория и методы). – М.: РУДН, 1997. – 331 с.",
+      "Rahmatullayev Sh., Mahmudov N., Xolmanova Z., O‘razova I., Rixsiyeva K. O‘zbek tili frazeologik lug‘ati. – Toshkent: G‘afur G‘ulom nomidagi NMIU, 2022. – 640 b.",
+      "Сепир Э. Избранные труды по языкознанию и культурологии. – М.: Прогресс, 1993. – 656 с.",
+      "Степанов Ю. С. Константы. Словарь русской культуры. – М.: Языки русской культуры, 1997. – 824 с."
+     ],
+     "bolim": "Tilshunoslik",
+     "til": "uz",
+     "bet": [
+      14,
+      18
+     ],
+     "sana": "2026/12/25",
+     "doi": "",
+     "pdf": "mehmon-konsepti.pdf"
+    }
+   ],
+   "muqova": "muqova-2027-1-v3.webp",
+   "qabul": true
   }
  ]
 }

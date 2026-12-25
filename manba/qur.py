@@ -102,7 +102,7 @@ def spec3(z): return '<dl class="spec">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd>
 def pdft(m,up): return f'<a class="pdfb" href="{up}pdf/{e(m["pdf"])}" target="_blank" rel="noopener" aria-label="PDF: {e(m["sarlavha"])}"><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 1h9l5 5v13H2zM11 1v5h5M9 9v6M6 12.500l3 3 3-3"/></svg>PDF</a>' if m.get('pdf') else ''
 def row(m,up=''): return f'''<article class="art"><div class="m"><span class="tag">{e(m['bolim'])}</span><h3><a href="{up}maqola/{m['id']}.html">{e(m['sarlavha'])}</a></h3><span>{e(', '.join(m['mualliflar']))}</span><p class="note">{e(m['annotatsiya'])}</p>{pdft(m,up)}</div><span class="note b">{bet(m)}</span></article>'''
 QABUL='<div class="qabul"><p class="kat">Birinchi son uchun maqolalar qabul qilinmoqda.</p>'+spec3([('Qabul muddati','2027-yil 15-yanvargacha'),('Nashr','2027-yil yanvar oyi oxirida, keyin oyiga bir marta')])+(f'<a class="btn" href="https://t.me/{e(tg)}">Maqola yuborish</a>')+'</div>'
-def issue(s,up='',h='h2'): return f'''<div class="issue">{cover(s,up)}<div><div class="head"><{h}>{s['yil']}-yil, {s['son']}-son</{h}><span class="note">{e(s.get('holat',''))}</span></div>{''.join(row(m,up) for m in s['maqolalar']) or QABUL}</div></div>'''
+def issue(s,up='',h='h2'): return f'''<div class="issue">{cover(s,up)}<div><div class="head"><{h}>{s['yil']}-yil, {s['son']}-son</{h}><span class="note">{e(s.get('holat',''))}</span></div>{''.join(row(m,up) for m in s['maqolalar'])}{QABUL if s.get('qabul') or not s['maqolalar'] else ''}</div></div>'''
 NOTE='<p class="note" style="margin-bottom:22px">Quyidagi maqolalar ko‘rinish uchun namuna, haqiqiy nashr emas.</p>'
 QNOTE=NOTE.replace('Quyidagi maqolalar ko‘rinish uchun namuna, haqiqiy nashr emas.','Quyidagi maqolalar nashrga tayyorlanmoqda.')
 assert QNOTE!=NOTE
@@ -142,7 +142,7 @@ for s,m in allm:
     if m['doi']: g.append(('doi',m['doi']))
     if m['pdf']: g.append(('pdf_url',J['manzil']+'pdf/'+m['pdf']))
     meta='<meta name="robots" content="noindex">\n' if m.get('namuna') or m.get('qoralama') else ''.join(f'<meta name="citation_{k}" content="{e(str(v))}">\n' for k,v in g)
-    doi=f'<a href="https://doi.org/{e(m["doi"])}">{e(m["doi"])}</a>' if m['doi'] else 'Nashrdan keyin beriladi'
+    doi=f'<a href="https://doi.org/{e(m["doi"])}">{e(m["doi"])}</a>' if m['doi'] else 'Nashrdan keyin beriladi' if m.get('qoralama') else 'Olinmoqda'
     pdf=f'<a class="btn" style="justify-self:start" href="../pdf/{e(m["pdf"])}">PDF faylni ochish</a>' if m['pdf'] else ''
     refs='<h2>Adabiyotlar</h2><ol>'+''.join(f'<li>{e(r)}</li>' for r in m['adabiyotlar'])+'</ol>' if m['adabiyotlar'] else ''
     cite=f"{', '.join(m['mualliflar'])}. {m['sarlavha']} // {J['nom']}. – {s['yil']}. – № {s['son']}. – B. {m['bet'][0]}–{m['bet'][1]}."
