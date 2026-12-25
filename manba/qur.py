@@ -145,7 +145,7 @@ for s,m in allm:
     doi=f'<a href="https://doi.org/{e(m["doi"])}">{e(m["doi"])}</a>' if m['doi'] else 'Nashrdan keyin beriladi' if m.get('qoralama') else 'Olinmoqda'
     pdf=f'<a class="btn" style="justify-self:start" href="../pdf/{e(m["pdf"])}">PDF faylni ochish</a>' if m['pdf'] else ''
     refs='<h2>Adabiyotlar</h2><ol>'+''.join(f'<li>{e(r)}</li>' for r in m['adabiyotlar'])+'</ol>' if m['adabiyotlar'] else ''
-    cite=f"{', '.join(m['mualliflar'])}. {m['sarlavha']} // {J['nom']}. – {s['yil']}. – № {s['son']}. – B. {m['bet'][0]}–{m['bet'][1]}."
+    cite=f"{', '.join(m['mualliflar'])}. {m['sarlavha']} // {J['nom']}. – {s['yil']}. – № {s['son']}. – B. {m['bet'][0]}–{m['bet'][1]}."+(f" DOI: https://doi.org/{m['doi']}" if m['doi'] else '')
     b=f'''<div class="paper"><div>{'<p class="note">Namuna maqola, haqiqiy nashr emas.</p>' if m.get('namuna') else '<p class="note">Nashrga tayyorlanmoqda.</p>' if m.get('qoralama') else ''}<span class="tag">{e(m['bolim'])}</span><h1>{t}</h1><p><b>{e(', '.join(m['mualliflar']))}</b><br><span class="note">{'<br>'.join(map(e,m['ish_joyi'].split(chr(10))))}</span></p>{pdf}<h2>Annotatsiya</h2><p>{e(m['annotatsiya'])}</p><p><b>Kalit so‘zlar:</b> {e(', '.join(m['kalit']))}</p>{f'<h2>Abstract</h2><p>{e(m["abstract"])}</p><p><b>Keywords:</b> {e(", ".join(m["keywords"]))}</p>' if m.get('abstract') else ''}{'' if m.get('qoralama') else f'<div class="box"><b>Iqtibos uchun</b><p>{e(cite)}</p></div>'}{refs}</div><aside><a href="../son/{s['yil']}-{s['son']}.html">{cover(s,'../')}</a><p><b>{s['yil']}-yil, {s['son']}-son</b><br>{'' if m.get('qoralama') else f"{m['bet'][0]}–{m['bet'][1]}-betlar<br>"}<b>DOI:</b> {doi}</p></aside></div>'''
     (O/'maqola'/f"{m['id']}.html").write_text(page(t,sub('../',b),'../',meta),'utf8')
 
