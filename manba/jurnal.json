@@ -202,6 +202,53 @@
      "sana": "2026/12/25",
      "doi": "10.5281/zenodo.25632465",
      "pdf": "mehmon-konsepti.pdf"
+    },
+    {
+     "id": "koz-quloq-frazeologizmlari",
+     "sarlavha": "O‘zbek va ingliz tillaridagi «ko‘z» va «quloq» komponentli frazeologik birliklarning qiyosiy tahlili",
+     "mualliflar": [
+      "Allayarova Guljayna To‘raxon qizi"
+     ],
+     "ish_joyi": "Berdaq nomidagi Qoraqalpoq davlat universiteti talabasi",
+     "annotatsiya": "Ushbu maqolada o‘zbek va ingliz tillaridagi somatik frazeologik birliklar qiyosiy jihatdan tahlil qilingan. Tadqiqotning maqsadi ikki tildagi «ko‘z» (eye) va «quloq» (ear) komponentli iboralarning o‘xshash va farqli tomonlarini aniqlashdan iborat. Tahlil uchun sakkiz juft ibora tanlandi: to‘rttasi «ko‘z», to‘rttasi «quloq» komponentli. Tavsifiy va qiyosiy tahlil usullaridan foydalanilib, har bir juftlik uch mezon bo‘yicha baholandi: ma’no, obraz va grammatik tabiat. Natijalarga ko‘ra, uch juftlik deyarli to‘liq, besh juftlik esa qisman mos keladi. «Ko‘z» komponentli iboralar anglash, bilmaslikka olish, qadrlash va intilish ma’nolarini, «quloq» komponentli iboralar esa tinglash, e’tibor berish va e’tiborsizlik ma’nolarini ifodalaydi. O‘xshashlik ko‘rish va eshitish a’zolarining umuminsoniy vazifasiga tayanadi. Farqlar iboraning ma’no doirasida, obrazida va grammatik tabiatida ko‘rinadi: masalan, «ko‘z yummoq» iborasining «vafot etmoq» ma’nosi inglizcha muqobilida uchramaydi, «ko‘z qorachig‘iday asramoq» harakatni, uning inglizcha muqobili esa shaxs yoki narsani bildiradi. Tahlil sakkiz juftlik bilan cheklangani uchun xulosalar shu material doirasida amal qiladi. Kelgusida boshqa tana a’zolari nomi qatnashgan iboralarni ham qamrab olish va misollarni badiiy matnlardan tanlash maqsadga muvofiq.",
+     "kalit": [
+      "frazeologik birlik",
+      "somatizm",
+      "somatik frazeologizm",
+      "o‘zbek tili",
+      "ingliz tili",
+      "qiyosiy tahlil",
+      "ko‘chma ma’no",
+      "obrazlilik"
+     ],
+     "abstract": "This article presents a comparative analysis of somatic phraseological units in Uzbek and English. The aim of the study is to identify similarities and differences between idioms containing the components “eye” (ko‘z) and “ear” (quloq) in the two languages. Eight pairs of idioms were selected for analysis: four with the component “eye” and four with the component “ear”. Descriptive and comparative methods were used, and each pair was assessed by three criteria: meaning, image and grammatical nature. Three pairs were found to coincide almost completely, while five pairs coincide only partially. The “eye” idioms express understanding, deliberate disregard, cherishing and aspiration, whereas the “ear” idioms express listening, attention and inattention. The similarities rest on the universal human functions of sight and hearing. The differences appear in the semantic range, image and grammatical nature of the idioms: for example, the Uzbek idiom meaning “to close one’s eyes” can also mean “to die”, a sense absent from its English counterpart. Since the analysis is limited to eight pairs, the conclusions apply only to this material. Further research could cover idioms with other body-part names and draw its examples from literary texts.",
+     "keywords": [
+      "phraseological unit",
+      "somatism",
+      "somatic phraseological unit",
+      "Uzbek language",
+      "English language",
+      "comparative analysis",
+      "figurative meaning",
+      "imagery"
+     ],
+     "adabiyotlar": [
+      "Irisqulov M. T. Tilshunoslikka kirish. – 2-nashr. – Toshkent: Yangi asr avlodi, 2009. – 264 b.",
+      "Раҳматуллаев Ш. Ўзбек тилининг изоҳли фразеологик луғати. – Тошкент: Ўқитувчи, 1978. – 408 б.",
+      "Кунин А. В. Курс фразеологии современного английского языка. – 2-е изд. – М.: Высшая школа, 1996. – 381 с.",
+      "Cambridge Dictionary. – Cambridge University Press. – URL: https://dictionary.cambridge.org/ (murojaat sanasi: 25.12.2026).",
+      "Rahmatullayev Sh., Mahmudov N., Xolmanova Z., O‘razova I., Rixsiyeva K. O‘zbek tili frazeologik lug‘ati. – Toshkent: G‘afur G‘ulom nomidagi NMIU, 2022. – 636 b.",
+      "Mamajonova M. M., Yoqubova G. F. Ingliz va o‘zbek tillaridagi eye/ko‘z so‘zi ishtirokidagi somatik frazeologizmlarining qiyosiy tahlili // Science and Innovation. – 2022. – Vol. 1, № 8. – DOI: https://doi.org/10.5281/zenodo.7408641."
+     ],
+     "bolim": "Tilshunoslik",
+     "til": "uz",
+     "bet": [
+      19,
+      24
+     ],
+     "sana": "2026/12/25",
+     "doi": "",
+     "pdf": "koz-quloq-frazeologizmlari.pdf"
     }
    ],
    "muqova": "muqova-2027-1-v3.webp",
