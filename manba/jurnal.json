@@ -297,6 +297,56 @@
      "sana": "2026/12/27",
      "doi": "",
      "pdf": "jimjitlik-frazeologizmlari.pdf"
+    },
+    {
+     "id": "yuz-bet-frazeologizmlari",
+     "sarlavha": "O‘zbek va qoraqalpoq tillarida «yuz», «bet» va «júz» komponentli frazeologizmlarning qiyosiy tahlili",
+     "mualliflar": [
+      "O‘razboyev Olimjon Rustam o‘g‘li",
+      "Baxtiyorova Barchinoy Ruslan qizi"
+     ],
+     "ish_joyi": "O‘razboyev Olimjon Rustam o‘g‘li: Berdaq nomidagi Qoraqalpoq davlat universiteti O‘zbek tilshunosligi kafedrasi assistenti\nBaxtiyorova Barchinoy Ruslan qizi: Berdaq nomidagi Qoraqalpoq davlat universiteti talabasi",
+     "annotatsiya": "Maqolada o‘zbek tilidagi «yuz» va «bet», qoraqalpoq tilidagi «júz» va «bet» komponentli frazeologizmlar qiyoslangan. Tadqiqotning maqsadi bir a’zoni bildiruvchi ikki so‘zning iboralardagi vazifasi har bir tilda qanday taqsimlanganini va ikki tildagi iboralar qay darajada mos kelishini aniqlashdan iborat. Material «O‘zbek tili frazeologik lug‘ati» hamda Q. Paxratdinov va Q. Bekniyazovning «Qaraqalpaq tiliniń frazeologizmler sózligi» asosidagi ro‘yxatdan olindi. Tahlilda tavsifiy, qiyosiy va komponent tahlili usullaridan foydalanildi. Natijalarga ko‘ra, o‘zbek tilida «yuz» asosan obro‘ va uyat, «bet» esa surbetlik ma’nosidagi iboralarda faol. Qoraqalpoq tilidagi materialda g‘azab va iztirob faqat «bet» bilan, uyat esa ikkala so‘z bilan ifodalangan. O‘zbek tilida ikki so‘z bir qator iboralarda variant sifatida almashinadi. Qiyoslangan o‘n juftlikning uchtasi to‘liq, oltitasi qisman mos keladi, bittasi faqat shaklan o‘xshash: «yuziga qon yugurdi» qizarishni, «júzine qan juwırdı» esa ko‘ngil xushligini bildiradi. Demak, qoraqalpoqcha «bet» o‘zbekcha «yuz»ning oddiy muqobili emas. Bu xulosa tarjimada va ikki tilli lug‘at tuzishda iboraning komponentigina emas, ma’nosi ham tekshirilishi zarurligini ko‘rsatadi.",
+     "kalit": [
+      "somatik frazeologizm",
+      "yuz",
+      "bet",
+      "júz",
+      "o‘zbek tili",
+      "qoraqalpoq tili",
+      "frazeologik ekvivalentlik",
+      "soxta muqobil"
+     ],
+     "abstract": "The article compares phraseological units with the components “yuz” and “bet” in Uzbek and “júz” and “bet” in Karakalpak, all meaning “face”. The aim is to establish how the two synonymous words share their functions in the idioms of each language and to what extent the idioms of the two languages correspond. The material was taken from the “Phraseological Dictionary of the Uzbek Language” and from a published list based on the Karakalpak phraseological dictionary by Q. Pakhratdinov and Q. Bekniyazov. Descriptive, comparative and componential methods were used. In Uzbek, “yuz” is active mainly in idioms of honour and shame, and “bet” in idioms of impudence. In the Karakalpak material, anger and grief are expressed only with “bet”, while shame is expressed with both words. Of the ten pairs compared, three coincide fully, six partially, and one is similar only in form: the Uzbek idiom “blood ran to one’s face” denotes blushing, whereas its Karakalpak counterpart denotes good spirits. Karakalpak “bet” is therefore not a simple equivalent of Uzbek “yuz”, and translators and lexicographers should check the meaning of an idiom as well as its component.",
+     "keywords": [
+      "somatic phraseological unit",
+      "face",
+      "yuz",
+      "bet",
+      "Uzbek language",
+      "Karakalpak language",
+      "phraseological equivalence",
+      "false equivalent"
+     ],
+     "adabiyotlar": [
+      "Eshbaev J. Qaraqalpaq tiliniń qısqasha frazeologiyalıq sózligi. – Nókis: Qaraqalpaqstan, 1985.",
+      "Paxratdinov Q., Bekniyazov Q. Qaraqalpaq tiliniń frazeologizmler sózligi. – Nókis: Qaraqalpaqstan, 2018.",
+      "Yusupova B. Qaraqalpaq tiliniń frazeologiyası. – Tashkent: Tafakkur qanoti, 2014. – 244 b.",
+      "Pirniyazova A. K. Qaraqalpaq tili frazeologiyalıq sisteması hám onıń stilistikalıq imkaniyatları. – Nókis: Qaraqalpaqstan, 2020.",
+      "Aynazarova G., Berdibaev A. Qaraqalpaq tilinde júrek somatizmi menen kelgen frazeologizmler. – 2025. – DOI: https://doi.org/10.5281/zenodo.17703422.",
+      "O‘razboyev O. R., Seytjanova R. S. O‘zbek va qoraqalpoq tillarida «til» somatik komponentli frazeologik birliklarning qiyosiy tahlili // International journal of scientific researchers. – 2026. – Vol. 21, № 1. – B. 838–844. – DOI: https://doi.org/10.5281/zenodo.25571665.",
+      "Rahmatullayev Sh., Mahmudov N., Xolmanova Z., O‘razova I., Rixsiyeva K. O‘zbek tili frazeologik lug‘ati. – Toshkent: G‘afur G‘ulom nomidagi NMIU, 2022. – 636 b.",
+      "Bet, júz sózi menen keletuǵın turaqlı sóz dizbekleri // ZIBAN: Telegram kanali. – 30.03.2021. – URL: https://t.me/qaraqalpaq_tilim_qalqanim/2680 (murojaat sanasi: 27.12.2026)."
+     ],
+     "bolim": "Tilshunoslik",
+     "til": "uz",
+     "bet": [
+      30,
+      34
+     ],
+     "sana": "2026/12/27",
+     "doi": "",
+     "pdf": "yuz-bet-frazeologizmlari.pdf"
     }
    ],
    "muqova": "muqova-2027-1-v3.webp",
